@@ -35,19 +35,43 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body { background: #f8f7f5; color: #1a1a1a; font-family: 'Poppins', system-ui, sans-serif; }
-  .version-footer { font-size: 11px; color: #9ca3af; text-align: center; padding: 12px 0 20px; }
+  :root {
+    --color-paper: #f8f7f5;
+    --color-ink: #1a1a1a;
+    --color-muted: #8d8d8d;
+    --color-faint: #b0b0b0;
+    --color-line: #e6e6e6;
+    --color-accent: #187eee;
+    --color-accent-fg: #fff;
+    --color-mist: #f0eeeb;
+    --color-card: #ffffff;
+    --color-tone-0: #c23b6e;
+    --color-tone-1: #1f8a70;
+    --color-tone-2: #d4892a;
+    --color-tone-3: #6a5acd;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-fab: 0 8px 20px #187eee52;
+  }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: 'Poppins', system-ui, sans-serif; }
+  .version-footer { font-size: 11px; color: #9ca3af; text-align: center; padding: 16px 0 24px; }
+  .tone-0 { background: var(--color-tone-0); }
+  .tone-1 { background: var(--color-tone-1); }
+  .tone-2 { background: var(--color-tone-2); }
+  .tone-3 { background: var(--color-tone-3); }
+  .swipe-container { position: relative; overflow: hidden; }
+  .swipe-content { transition: transform 0.2s ease; }
+  .swipe-actions { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; padding-right: 8px; }
 </style>
 </head>
 <body>
 <div id="root"></div>
 <div id="error-box" style="display:none;position:fixed;top:0;left:0;right:0;background:#fee;color:#900;padding:12px;font-size:13px;z-index:9999;border-bottom:2px solid #c00;"></div>
 <script>
-window.addEventListener('error', function(e) {
+window.addEventListener('error', e => {
   const box = document.getElementById('error-box');
   if (box) { box.style.display = 'block'; box.textContent = 'Erreur: ' + (e.message || 'inconnue'); }
 });
-window.addEventListener('unhandledrejection', function(e) {
+window.addEventListener('unhandledrejection', e => {
   const box = document.getElementById('error-box');
   if (box) { box.style.display = 'block'; box.textContent = 'Erreur async: ' + (e.reason?.message || e.reason); }
 });
@@ -57,11 +81,11 @@ import React, { StrictMode, useEffect, useMemo, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { getFirestore, collection, doc, setDoc, onSnapshot, query, where, updateDoc, serverTimestamp, getDocs } from "firebase/firestore";
+import { getFirestore, collection, doc, setDoc, onSnapshot, query, where, updateDoc, deleteDoc, serverTimestamp, getDocs } from "firebase/firestore";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { Plus, Search, Mic, Calendar, List, MessageSquare, Paperclip, X, ChevronLeft, ChevronRight, AlertCircle } from "lucide-react";
+import { Plus, Search, Mic, Calendar, List, MessageSquare, Paperclip, X, ChevronLeft, ChevronRight, AlertCircle, Trash2 } from "lucide-react";
 import { format, addDays, startOfMonth, endOfMonth, eachDayOfInterval, isToday } from "date-fns";
 import { fr } from "date-fns/locale";
 import { clsx } from "clsx";
@@ -83,7 +107,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 
 const useStore = create(persist((set) => ({
   uid: null,
@@ -99,13 +123,9 @@ const useStore = create(persist((set) => ({
 
 function generateCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  return Array.from(crypto.getRandomValues(new Uint8Array(6)))
-    .map(b => chars[b % chars.length]).join("");
+  return Array.from(crypto.getRandomValues(new Uint8Array(6))).map(b => chars[b % chars.length]).join("");
 }
-
-function todayStr() {
-  return format(new Date(), "yyyy-MM-dd");
-}
+function todayStr() { return format(new Date(), "yyyy-MM-dd"); }
 
 function App() {
   const [user, setUser] = useState(null);
@@ -113,29 +133,17 @@ function App() {
   const setUid = useStore(s => s.setUid);
   const homeId = useStore(s => s.homeId);
 
-  useEffect(() => {
-    return onAuthStateChanged(auth, (u) => {
-      setUser(u);
-      setUid(u?.uid ?? null);
-      setLoading(false);
-    });
-  }, [setUid]);
+  useEffect(() => onAuthStateChanged(auth, u => { setUser(u); setUid(u?.uid ?? null); setLoading(false); }), [setUid]);
 
   useEffect(() => {
     if (!user?.uid) return;
-    const unsub = onSnapshot(doc(db, "users", user.uid), (snap) => {
+    const unsub = onSnapshot(doc(db, "users", user.uid), snap => {
       const data = snap.data();
       if (data?.homeId) {
         useStore.getState().setHome(data.homeId, null);
-        onSnapshot(doc(db, "homes", data.homeId), (h) => {
-          useStore.getState().setHome(data.homeId, h.data()?.code ?? null);
-        });
-        onSnapshot(collection(db, "homes", data.homeId, "members"), (s) => {
-          useStore.getState().setProfiles(s.docs.map(d => d.data()));
-        });
-        onSnapshot(collection(db, "homes", data.homeId, "entries"), (s) => {
-          useStore.getState().setEntries(s.docs.map(d => ({ id: d.id, ...d.data() })));
-        });
+        onSnapshot(doc(db, "homes", data.homeId), h => useStore.getState().setHome(data.homeId, h.data()?.code ?? null));
+        onSnapshot(collection(db, "homes", data.homeId, "members"), s => useStore.getState().setProfiles(s.docs.map(d => d.data())));
+        onSnapshot(collection(db, "homes", data.homeId, "entries"), s => useStore.getState().setEntries(s.docs.map(d => ({ id: d.id, ...d.data() }))));
       } else {
         useStore.getState().setHome(null, null);
       }
@@ -143,15 +151,9 @@ function App() {
     return () => unsub();
   }, [user?.uid]);
 
-  if (loading) {
-    return e("main", { className: "flex min-h-dvh items-center justify-center" },
-      e("div", { className: "text-center" },
-        e("div", { className: "text-5xl font-medium" }, "Foyer"),
-        e("p", { className: "mt-4 text-gray-500" }, "Chargement…")
-      )
-    );
-  }
-
+  if (loading) return e("main", { className: "flex min-h-dvh items-center justify-center" },
+    e("div", { className: "text-center" }, e("div", { className: "text-5xl font-medium" }, "Foyer"), e("p", { className: "mt-4 text-[var(--color-muted)]" }, "Chargement…"))
+  );
   return user ? (homeId ? e(MainApp) : e(HomeSetup)) : e(AuthScreen);
 }
 
@@ -163,39 +165,23 @@ function AuthScreen() {
   const [busy, setBusy] = useState(false);
 
   async function submit(ev) {
-    ev.preventDefault();
-    setBusy(true);
-    setError("");
+    ev.preventDefault(); setBusy(true); setError("");
     try {
-      if (mode === "signin") await signInWithEmailAndPassword(auth, email, password);
-      else await createUserWithEmailAndPassword(auth, email, password);
-    } catch (err) {
-      setError(err.message || "Erreur");
-    } finally {
-      setBusy(false);
-    }
+      mode === "signin" ? await signInWithEmailAndPassword(auth, email, password) : await createUserWithEmailAndPassword(auth, email, password);
+    } catch (err) { setError(err.message || "Erreur"); }
+    finally { setBusy(false); }
   }
 
   return e("main", { className: "mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-6" },
     e("h1", { className: "text-5xl font-medium text-center" }, "Foyer"),
-    e("p", { className: "mt-3 text-center text-gray-500" }, "Connecte-toi. Ensuite, un code relie toute la famille."),
+    e("p", { className: "mt-3 text-center text-[var(--color-muted)]" }, "Connecte-toi. Ensuite, un code relie toute la famille."),
     e("form", { onSubmit: submit, className: "mt-8 space-y-4" },
-      e("div", null,
-        e("label", { className: "text-sm font-medium" }, "Email"),
-        e("input", { type: "email", value: email, onChange: ev => setEmail(ev.target.value), required: true, className: "mt-1 h-12 w-full rounded-md bg-gray-100 px-3" })
-      ),
-      e("div", null,
-        e("label", { className: "text-sm font-medium" }, "Mot de passe"),
-        e("input", { type: "password", value: password, onChange: ev => setPassword(ev.target.value), required: true, className: "mt-1 h-12 w-full rounded-md bg-gray-100 px-3" })
-      ),
+      e("div", null, e("label", { className: "text-sm font-medium" }, "Email"), e("input", { type: "email", value: email, onChange: ev => setEmail(ev.target.value), required: true, className: "mt-1 h-12 w-full rounded-md bg-[var(--color-mist)] px-3" })),
+      e("div", null, e("label", { className: "text-sm font-medium" }, "Mot de passe"), e("input", { type: "password", value: password, onChange: ev => setPassword(ev.target.value), required: true, className: "mt-1 h-12 w-full rounded-md bg-[var(--color-mist)] px-3" })),
       error && e("p", { className: "text-sm text-red-600" }, error),
-      e("button", { type: "submit", disabled: busy, className: "h-12 w-full rounded-full bg-blue-600 text-white font-medium disabled:opacity-50" },
-        mode === "signin" ? "Se connecter" : "Créer le compte"
-      )
+      e("button", { type: "submit", disabled: busy, className: "h-12 w-full rounded-full bg-[var(--color-accent)] text-white font-medium disabled:opacity-50" }, mode === "signin" ? "Se connecter" : "Créer le compte")
     ),
-    e("button", { onClick: () => setMode(mode === "signin" ? "signup" : "signin"), className: "mt-4 text-sm text-gray-500 underline" },
-      mode === "signin" ? "Pas encore de compte ? Créer" : "Déjà un compte ? Se connecter"
-    ),
+    e("button", { onClick: () => setMode(mode === "signin" ? "signup" : "signin"), className: "mt-4 text-sm text-[var(--color-muted)] underline" }, mode === "signin" ? "Pas encore de compte ? Créer" : "Déjà un compte ? Se connecter"),
     e("div", { className: "version-footer" }, "v" + VERSION)
   );
 }
@@ -231,13 +217,13 @@ function HomeSetup() {
 
   return e("main", { className: "mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-6" },
     e("h1", { className: "text-4xl font-medium text-center" }, "Ton foyer"),
-    e("p", { className: "mt-2 text-center text-sm text-gray-500" }, "Le même code partage les entrées famille."),
+    e("p", { className: "mt-2 text-center text-sm text-[var(--color-muted)]" }, "Le même code partage les entrées famille."),
     e("div", { className: "mt-6 space-y-3" },
-      e("input", { placeholder: "Ton prénom", value: name, onChange: ev => setName(ev.target.value), className: "h-12 w-full rounded-md bg-gray-100 px-3" }),
-      e("button", { onClick: createHome, disabled: busy || !name.trim(), className: "h-12 w-full rounded-full bg-blue-600 text-white font-medium" }, "Créer le foyer"),
-      e("div", { className: "text-center text-sm text-gray-500" }, "ou"),
-      e("input", { placeholder: "Code reçu", value: code, onChange: ev => setCode(ev.target.value), className: "h-12 w-full rounded-md bg-gray-100 px-3 uppercase" }),
-      e("button", { onClick: joinHome, disabled: busy || !code.trim() || !name.trim(), className: "h-12 w-full rounded-full bg-gray-100 font-medium" }, "Rejoindre")
+      e("input", { placeholder: "Ton prénom", value: name, onChange: ev => setName(ev.target.value), className: "h-12 w-full rounded-md bg-[var(--color-mist)] px-3" }),
+      e("button", { onClick: createHome, disabled: busy || !name.trim(), className: "h-12 w-full rounded-full bg-[var(--color-accent)] text-white font-medium" }, "Créer le foyer"),
+      e("div", { className: "text-center text-sm text-[var(--color-muted)]" }, "ou"),
+      e("input", { placeholder: "Code reçu", value: code, onChange: ev => setCode(ev.target.value), className: "h-12 w-full rounded-md bg-[var(--color-mist)] px-3 uppercase" }),
+      e("button", { onClick: joinHome, disabled: busy || !code.trim() || !name.trim(), className: "h-12 w-full rounded-full bg-[var(--color-mist)] font-medium" }, "Rejoindre")
     ),
     e("div", { className: "version-footer" }, "v" + VERSION)
   );
@@ -247,6 +233,7 @@ function MainApp() {
   const entries = useStore(s => s.entries);
   const profiles = useStore(s => s.profiles);
   const uid = useStore(s => s.uid);
+  const homeId = useStore(s => s.homeId);
   const [view, setView] = useState("list");
   const [filter, setFilter] = useState("all");
   const [mine, setMine] = useState(false);
@@ -267,27 +254,35 @@ function MainApp() {
     return list.sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.time || "").localeCompare(b.time || ""));
   }, [entries, filter, mine, search, uid]);
 
-  return e("div", { className: "min-h-dvh bg-[#f8f7f5] pb-24" },
-    e("header", { className: "sticky top-0 z-10 bg-[#f8f7f5]/90 backdrop-blur px-4 pt-4 pb-2" },
+  async function deleteEntry(id) {
+    if (!homeId) return;
+    const entry = entries.find(en => en.id === id);
+    if (entry && entry.authorId === uid) {
+      await deleteDoc(doc(db, "homes", homeId, "entries", id));
+    }
+  }
+
+  return e("div", { className: "min-h-dvh bg-[var(--color-paper)] pb-24" },
+    e("header", { className: "sticky top-0 z-10 bg-[var(--color-paper)]/90 backdrop-blur px-4 pt-4 pb-2" },
       e("div", { className: "flex items-center justify-between" },
         e("h1", { className: "text-2xl font-medium" }, "Foyer"),
         e("div", { className: "flex items-center gap-2" },
-          e("button", { onClick: () => setSearchOpen(!searchOpen), className: "p-2 rounded-full hover:bg-gray-100", "aria-label": "Rechercher" }, e(Search, { className: "size-5" })),
-          e("button", { onClick: () => setView(view === "list" ? "calendar" : "list"), className: "p-2 rounded-full hover:bg-gray-100" },
+          e("button", { onClick: () => setSearchOpen(!searchOpen), className: "p-2 rounded-full hover:bg-[var(--color-mist)]" }, e(Search, { className: "size-5" })),
+          e("button", { onClick: () => setView(view === "list" ? "calendar" : "list"), className: "p-2 rounded-full hover:bg-[var(--color-mist)]" },
             view === "list" ? e(Calendar, { className: "size-5" }) : e(List, { className: "size-5" })
           )
         )
       ),
-      searchOpen && e("input", { autoFocus: true, placeholder: "Rechercher titre, notes, sujet…", value: search, onChange: ev => setSearch(ev.target.value), className: "mt-2 h-10 w-full rounded-full bg-gray-100 px-4 text-sm" }),
+      searchOpen && e("input", { autoFocus: true, placeholder: "Rechercher titre, notes, sujet…", value: search, onChange: ev => setSearch(ev.target.value), className: "mt-2 h-10 w-full rounded-full bg-[var(--color-mist)] px-4 text-sm" }),
       e("div", { className: "mt-3 flex items-center justify-between gap-2" },
         e("div", { className: "flex gap-1" },
           [["all", "Tout"], ["family", "Famille"], ["personal", "Perso"]].map(([id, label]) =>
-            e("button", { key: id, onClick: () => setFilter(id), className: cn("h-9 px-3 rounded-full text-sm font-medium", filter === id ? "bg-blue-600 text-white" : "bg-gray-100") }, label)
+            e("button", { key: id, onClick: () => setFilter(id), className: cn("h-9 px-3 rounded-full text-sm font-medium", filter === id ? "bg-[var(--color-accent)] text-white" : "bg-[var(--color-mist)]") }, label)
           )
         ),
-        e("label", { className: "flex items-center gap-2 text-xs text-gray-500" },
+        e("label", { className: "flex items-center gap-2 text-xs text-[var(--color-muted)]" },
           "Mes entrées",
-          e("button", { onClick: () => setMine(!mine), className: cn("relative h-7 w-12 rounded-full transition", mine ? "bg-emerald-600" : "bg-gray-100") },
+          e("button", { onClick: () => setMine(!mine), className: cn("relative h-7 w-12 rounded-full transition", mine ? "bg-[#1f8a70]" : "bg-[var(--color-mist)]") },
             e("span", { className: cn("absolute top-0.5 left-0.5 size-6 rounded-full bg-white shadow transition-transform", mine && "translate-x-5") })
           )
         )
@@ -295,14 +290,17 @@ function MainApp() {
     ),
     e("main", { className: "px-4 pt-2" },
       view === "calendar"
-        ? e(CalendarView, { entries: filtered, onSelectDay: (day) => { setView("list"); setSearch(day); } })
+        ? e(CalendarView, { entries: filtered, onSelectDay: day => { setView("list"); setSearch(day); } })
         : e("div", { className: "space-y-2" },
             filtered.length === 0
-              ? e("p", { className: "py-12 text-center text-gray-500" }, "Rien à venir")
-              : filtered.map(entry => e(EntryCard, { key: entry.id, entry, profiles, onOpen: () => { setEditing(entry); setComposerOpen(true); } }))
+              ? e("div", { className: "mt-6 rounded-2xl bg-[var(--color-card)] px-4 py-8 shadow-[var(--shadow-card)] text-center" },
+                  e("h2", { className: "text-2xl" }, "Rien à venir"),
+                  e("p", { className: "mt-2 text-sm text-[var(--color-muted)]" }, "Ajoute une entrée avec le bouton +")
+                )
+              : filtered.map(entry => e(EntryCard, { key: entry.id, entry, profiles, onOpen: () => { setEditing(entry); setComposerOpen(true); }, onDelete: () => deleteEntry(entry.id) }))
           )
     ),
-    e("button", { onClick: () => { setEditing(null); setComposerOpen(true); }, className: "fixed bottom-6 right-6 size-14 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center active:scale-95" },
+    e("button", { onClick: () => { setEditing(null); setComposerOpen(true); }, className: "fixed bottom-6 right-6 size-14 rounded-full bg-[var(--color-accent)] text-white shadow-[var(--shadow-fab)] flex items-center justify-center active:scale-95" },
       e(Plus, { className: "size-6" })
     ),
     composerOpen && e(Composer, { initial: editing, onClose: () => { setComposerOpen(false); setEditing(null); } }),
@@ -310,23 +308,45 @@ function MainApp() {
   );
 }
 
-function EntryCard({ entry, profiles, onOpen }) {
+function EntryCard({ entry, profiles, onOpen, onDelete }) {
   const profile = profiles.find(p => p.id === entry.ownerId);
   const recentEdit = entry.updatedAt && (Date.now() - (entry.updatedAt.toMillis?.() || 0)) < 5 * 60 * 1000;
-  return e("button", { onClick: onOpen, className: "w-full text-left rounded-2xl bg-white p-4 shadow-sm hover:shadow" },
-    e("div", { className: "flex items-start justify-between gap-2" },
-      e("div", { className: "flex-1" },
-        e("div", { className: "font-medium" }, entry.text),
-        entry.notes && e("div", { className: "mt-1 text-sm text-gray-500 line-clamp-2" }, entry.notes),
-        e("div", { className: "mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500" },
-          e("span", null, (entry.date || "") + (entry.time ? " · " + entry.time : "")),
-          entry.subject && e("span", { className: "rounded-full bg-gray-100 px-2 py-0.5" }, entry.subject),
-          entry.attachments?.length > 0 && e(Paperclip, { className: "size-3" }),
-          entry.comments?.length > 0 && e("span", { className: "flex items-center gap-0.5" }, e(MessageSquare, { className: "size-3" }), " " + entry.comments.length)
+  const [offset, setOffset] = useState(0);
+  const startX = useRef(0);
+  const toneClass = profile ? `tone-${profile.tone % 4}` : "bg-[var(--color-accent)]";
+
+  function onTouchStart(ev) { startX.current = ev.touches[0].clientX; }
+  function onTouchMove(ev) {
+    const dx = ev.touches[0].clientX - startX.current;
+    if (dx < 0) setOffset(Math.max(dx, -80));
+  }
+  function onTouchEnd() {
+    if (offset < -50) onDelete();
+    setOffset(0);
+  }
+
+  return e("div", { className: "swipe-container rounded-2xl", onTouchStart, onTouchMove, onTouchEnd },
+    e("div", { className: "swipe-actions" }, e("button", { onClick: onDelete, className: "size-10 rounded-full bg-red-500 text-white flex items-center justify-center" }, e(Trash2, { className: "size-5" }))),
+    e("div", { className: "swipe-content bg-[var(--color-card)] shadow-[var(--shadow-card)] rounded-2xl p-4", style: { transform: `translateX(${offset}px)` } },
+      e("button", { onClick: onOpen, className: "w-full text-left" },
+        e("div", { className: "flex items-start justify-between gap-2" },
+          e("div", { className: "flex-1" },
+            e("div", { className: "font-medium" }, entry.text),
+            entry.notes && e("div", { className: "mt-1 text-sm text-[var(--color-muted)] line-clamp-2" }, entry.notes),
+            e("div", { className: "mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--color-muted)]" },
+              e("span", null, (entry.date || "") + (entry.time ? " · " + entry.time : "")),
+              entry.subject && e("span", { className: "rounded-full bg-[var(--color-mist)] px-2 py-0.5" }, entry.subject),
+              entry.repeat && e("span", { className: "rounded-full bg-[var(--color-mist)] px-2 py-0.5" }, entry.repeat),
+              entry.attachments?.length > 0 && e(Paperclip, { className: "size-3" }),
+              entry.comments?.length > 0 && e("span", { className: "flex items-center gap-0.5" }, e(MessageSquare, { className: "size-3" }), " " + entry.comments.length)
+            )
+          ),
+          e("div", { className: "flex items-center gap-2" },
+            recentEdit && e(AlertCircle, { className: "size-4 text-orange-500" }),
+            profile && e("span", { className: cn("size-8 rounded-full flex items-center justify-center text-xs font-medium text-white", toneClass) }, profile.name?.[0]?.toUpperCase())
+          )
         )
-      ),
-      recentEdit && e(AlertCircle, { className: "size-4 text-orange-500 shrink-0", title: "Modifié récemment" }),
-      profile && e("span", { className: "size-8 rounded-full bg-blue-100 flex items-center justify-center text-xs font-medium" }, profile.name?.[0])
+      )
     )
   );
 }
@@ -346,14 +366,14 @@ function CalendarView({ entries, onSelectDay }) {
       e("div", { className: "font-medium" }, format(month, "MMMM yyyy", { locale: fr })),
       e("button", { onClick: () => setMonth(addDays(endOfMonth(month), 1)) }, e(ChevronRight))
     ),
-    e("div", { className: "grid grid-cols-7 gap-1 text-center text-xs text-gray-500 mb-1" },
+    e("div", { className: "grid grid-cols-7 gap-1 text-center text-xs text-[var(--color-muted)] mb-1" },
       ["L","M","M","J","V","S","D"].map(d => e("div", { key: d }, d))
     ),
     e("div", { className: "grid grid-cols-7 gap-1" },
       days.map(day => {
         const key = format(day, "yyyy-MM-dd");
         const count = byDay[key] || 0;
-        return e("button", { key, onClick: () => onSelectDay(key), className: cn("aspect-square rounded-lg flex flex-col items-center justify-center text-sm", isToday(day) ? "bg-blue-600 text-white" : "hover:bg-gray-100") },
+        return e("button", { key, onClick: () => onSelectDay(key), className: cn("aspect-square rounded-lg flex flex-col items-center justify-center text-sm", isToday(day) ? "bg-[var(--color-accent)] text-white" : "hover:bg-[var(--color-mist)]") },
           e("span", null, format(day, "d")),
           count > 0 && e("span", { className: "mt-0.5 size-1.5 rounded-full bg-current" })
         );
@@ -365,6 +385,7 @@ function CalendarView({ entries, onSelectDay }) {
 function Composer({ initial, onClose }) {
   const uid = useStore(s => s.uid);
   const homeId = useStore(s => s.homeId);
+  const profiles = useStore(s => s.profiles);
   const [text, setText] = useState(initial?.text || "");
   const [notes, setNotes] = useState(initial?.notes || "");
   const [date, setDate] = useState(initial?.date || todayStr());
@@ -372,6 +393,7 @@ function Composer({ initial, onClose }) {
   const [scope, setScope] = useState(initial?.scope || "family");
   const [subject, setSubject] = useState(initial?.subject || "");
   const [reminder, setReminder] = useState(initial?.reminder || "none");
+  const [repeat, setRepeat] = useState(initial?.repeat || null);
   const [attachments, setAttachments] = useState(initial?.attachments || []);
   const [comments, setComments] = useState(initial?.comments || []);
   const [newComment, setNewComment] = useState("");
@@ -384,7 +406,7 @@ function Composer({ initial, onClose }) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     recognitionRef.current = new SR();
     recognitionRef.current.lang = "fr-FR";
-    recognitionRef.current.onresult = (ev) => {
+    recognitionRef.current.onresult = ev => {
       const transcript = ev.results[0][0].transcript;
       setText(t => (t ? t + " " : "") + transcript);
     };
@@ -401,32 +423,18 @@ function Composer({ initial, onClose }) {
       await uploadBytes(storageRef, file);
       const url = await getDownloadURL(storageRef);
       setAttachments(a => [...a, { name: file.name, url, path }]);
-    } catch (err) {
-      alert("Erreur upload");
-    } finally {
-      setUploading(false);
-    }
+    } catch { alert("Erreur upload"); }
+    finally { setUploading(false); }
   }
 
   async function save() {
     if (!text.trim() || !uid || !homeId) return;
     const id = initial?.id || crypto.randomUUID();
     const payload = {
-      text: text.trim(),
-      notes: notes.trim() || null,
-      date,
-      time: time || null,
-      scope,
-      subject: subject || null,
-      reminder,
-      ownerId: uid,
-      authorId: uid,
-      assigneeIds: [uid],
-      audienceIds: scope === "family" ? null : [uid],
-      attachments,
-      comments,
-      updatedAt: serverTimestamp(),
-      done: false
+      text: text.trim(), notes: notes.trim() || null, date, time: time || null, scope,
+      subject: subject || null, reminder, repeat, ownerId: uid, authorId: uid,
+      assigneeIds: [uid], audienceIds: scope === "family" ? null : [uid],
+      attachments, comments, updatedAt: serverTimestamp(), done: false
     };
     await setDoc(doc(db, "homes", homeId, "entries", id), payload, { merge: true });
     onClose();
@@ -442,7 +450,7 @@ function Composer({ initial, onClose }) {
     }
   }
 
-  return e("div", { className: "fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4", onClick: onClose },
+  return e("div", { className: "fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center", onClick: onClose },
     e("div", { className: "w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl max-h-[90dvh] overflow-y-auto p-5", onClick: ev => ev.stopPropagation() },
       e("div", { className: "flex items-center justify-between mb-4" },
         e("h2", { className: "text-lg font-medium" }, initial ? "Modifier" : "Nouvelle entrée"),
@@ -450,57 +458,59 @@ function Composer({ initial, onClose }) {
       ),
       e("div", { className: "space-y-3" },
         e("div", { className: "flex gap-2" },
-          e("input", { placeholder: "Titre", value: text, onChange: ev => setText(ev.target.value), className: "flex-1 h-11 rounded-md bg-gray-100 px-3" }),
-          e("button", { onClick: startVoice, type: "button", className: "size-11 rounded-md bg-gray-100 flex items-center justify-center", title: "Dicter" }, e(Mic, { className: "size-5" }))
+          e("input", { placeholder: "Titre", value: text, onChange: ev => setText(ev.target.value), className: "flex-1 h-11 rounded-md bg-[var(--color-mist)] px-3" }),
+          e("button", { onClick: startVoice, type: "button", className: "size-11 rounded-md bg-[var(--color-mist)] flex items-center justify-center" }, e(Mic, { className: "size-5" }))
         ),
-        e("textarea", { placeholder: "Notes", value: notes, onChange: ev => setNotes(ev.target.value), rows: 3, className: "w-full rounded-md bg-gray-100 px-3 py-2 text-sm" }),
+        e("textarea", { placeholder: "Notes", value: notes, onChange: ev => setNotes(ev.target.value), rows: 3, className: "w-full rounded-md bg-[var(--color-mist)] px-3 py-2 text-sm" }),
         e("div", { className: "grid grid-cols-2 gap-2" },
-          e("input", { type: "date", value: date, onChange: ev => setDate(ev.target.value), className: "h-11 rounded-md bg-gray-100 px-3" }),
-          e("input", { type: "time", value: time, onChange: ev => setTime(ev.target.value), className: "h-11 rounded-md bg-gray-100 px-3" })
+          e("input", { type: "date", value: date, onChange: ev => setDate(ev.target.value), className: "h-11 rounded-md bg-[var(--color-mist)] px-3" }),
+          e("input", { type: "time", value: time, onChange: ev => setTime(ev.target.value), className: "h-11 rounded-md bg-[var(--color-mist)] px-3" })
         ),
         e("div", { className: "flex gap-2" },
           [["family", "Famille"], ["personal", "Perso"]].map(([id, label]) =>
-            e("button", { key: id, onClick: () => setScope(id), className: cn("flex-1 h-10 rounded-full text-sm", scope === id ? "bg-blue-600 text-white" : "bg-gray-100") }, label)
+            e("button", { key: id, onClick: () => setScope(id), className: cn("flex-1 h-10 rounded-full text-sm", scope === id ? "bg-[var(--color-accent)] text-white" : "bg-[var(--color-mist)]") }, label)
           )
         ),
-        e("input", { placeholder: "Sujet (école, vacances…)", value: subject, onChange: ev => setSubject(ev.target.value), className: "h-11 w-full rounded-md bg-gray-100 px-3" }),
-        e("select", { value: reminder, onChange: ev => setReminder(ev.target.value), className: "h-11 w-full rounded-md bg-gray-100 px-3" },
+        e("input", { placeholder: "Sujet (école, vacances…)", value: subject, onChange: ev => setSubject(ev.target.value), className: "h-11 w-full rounded-md bg-[var(--color-mist)] px-3" }),
+        e("select", { value: reminder, onChange: ev => setReminder(ev.target.value), className: "h-11 w-full rounded-md bg-[var(--color-mist)] px-3" },
           e("option", { value: "none" }, "Aucun rappel"),
           e("option", { value: "15min" }, "15 min avant"),
           e("option", { value: "1h" }, "1 h avant"),
           e("option", { value: "evening" }, "La veille à 20h"),
           e("option", { value: "morning" }, "Le matin à 8h")
         ),
+        e("select", { value: repeat || "", onChange: ev => setRepeat(ev.target.value || null), className: "h-11 w-full rounded-md bg-[var(--color-mist)] px-3" },
+          e("option", { value: "" }, "Pas de répétition"),
+          e("option", { value: "daily" }, "Tous les jours"),
+          e("option", { value: "weekly" }, "Chaque semaine"),
+          e("option", { value: "monthly" }, "Chaque mois")
+        ),
         e("div", null,
           e("div", { className: "flex items-center gap-2 text-sm font-medium mb-1" },
             e(Paperclip, { className: "size-4" }), "Pièces jointes",
-            e("button", { onClick: () => fileRef.current?.click(), className: "ml-auto text-blue-600 text-sm" }, "Ajouter"),
+            e("button", { onClick: () => fileRef.current?.click(), className: "ml-auto text-[var(--color-accent)] text-sm" }, "Ajouter"),
             e("input", { ref: fileRef, type: "file", className: "hidden", onChange: ev => ev.target.files?.[0] && uploadFile(ev.target.files[0]) })
           ),
-          uploading && e("p", { className: "text-xs text-gray-500" }, "Envoi…"),
-          e("div", { className: "space-y-1" },
-            attachments.map((a, i) => e("div", { key: i, className: "flex items-center justify-between text-sm bg-gray-100 rounded px-2 py-1" },
-              e("a", { href: a.url, target: "_blank", rel: "noreferrer", className: "truncate" }, a.name),
-              e("button", { onClick: () => setAttachments(as => as.filter((_, j) => j !== i)) }, e(X, { className: "size-4" }))
-            ))
-          )
+          uploading && e("p", { className: "text-xs text-[var(--color-muted)]" }, "Envoi…"),
+          e("div", { className: "space-y-1" }, attachments.map((a, i) => e("div", { key: i, className: "flex items-center justify-between text-sm bg-[var(--color-mist)] rounded px-2 py-1" },
+            e("a", { href: a.url, target: "_blank", rel: "noreferrer", className: "truncate" }, a.name),
+            e("button", { onClick: () => setAttachments(as => as.filter((_, j) => j !== i)) }, e(X, { className: "size-4" }))
+          )))
         ),
         e("div", null,
           e("div", { className: "flex items-center gap-2 text-sm font-medium mb-1" },
             e(MessageSquare, { className: "size-4" }), "Commentaires (" + comments.length + ")"
           ),
-          e("div", { className: "space-y-1 max-h-32 overflow-y-auto mb-2" },
-            comments.map(c => e("div", { key: c.id, className: "text-sm bg-gray-100 rounded px-2 py-1" }, c.text))
-          ),
+          e("div", { className: "space-y-1 max-h-32 overflow-y-auto mb-2" }, comments.map(c => e("div", { key: c.id, className: "text-sm bg-[var(--color-mist)] rounded px-2 py-1" }, c.text))),
           e("div", { className: "flex gap-2" },
-            e("input", { value: newComment, onChange: ev => setNewComment(ev.target.value), placeholder: "Ajouter un commentaire…", className: "flex-1 h-10 rounded-md bg-gray-100 px-3 text-sm" }),
-            e("button", { onClick: addComment, className: "px-3 rounded-md bg-blue-600 text-white text-sm" }, "OK")
+            e("input", { value: newComment, onChange: ev => setNewComment(ev.target.value), placeholder: "Ajouter un commentaire…", className: "flex-1 h-10 rounded-md bg-[var(--color-mist)] px-3 text-sm" }),
+            e("button", { onClick: addComment, className: "px-3 rounded-md bg-[var(--color-accent)] text-white text-sm" }, "OK")
           )
         )
       ),
       e("div", { className: "mt-5 flex gap-2" },
-        e("button", { onClick: onClose, className: "flex-1 h-12 rounded-full bg-gray-100" }, "Annuler"),
-        e("button", { onClick: save, disabled: !text.trim(), className: "flex-1 h-12 rounded-full bg-blue-600 text-white font-medium" }, "Enregistrer")
+        e("button", { onClick: onClose, className: "flex-1 h-12 rounded-full bg-[var(--color-mist)]" }, "Annuler"),
+        e("button", { onClick: save, disabled: !text.trim(), className: "flex-1 h-12 rounded-full bg-[var(--color-accent)] text-white font-medium" }, "Enregistrer")
       )
     )
   );
