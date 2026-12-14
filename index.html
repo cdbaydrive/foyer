@@ -1,40 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Foyer</title>
-<meta name="apple-mobile-web-app-title" content="Foyer" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="theme-color" content="#ffffff" />
-<link rel="icon" href="./apple-touch-icon.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@19.3.0",
-    "react/jsx-runtime": "https://esm.sh/react@19.3.0/jsx-runtime",
-    "react-dom": "https://esm.sh/react-dom@19.3.0?external=react",
-    "react-dom/client": "https://esm.sh/react-dom@19.3.0/client?external=react",
-    "firebase/app": "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js",
-    "firebase/auth": "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js",
-    "firebase/firestore": "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js",
-    "zustand": "https://esm.sh/zustand@5.0.15?external=react",
-    "zustand/middleware": "https://esm.sh/zustand@5.0.15/middleware?external=react",
-    "lucide-react": "https://esm.sh/lucide-react@0.510.0?external=react",
-    "date-fns": "https://esm.sh/date-fns@4.4.0",
-    "date-fns/locale": "https://esm.sh/date-fns@4.4.0/locale",
-    "vaul": "https://esm.sh/vaul@1.1.2?external=react,react-dom",
-    "clsx": "https://esm.sh/clsx@2.1.1",
-    "tailwind-merge": "https://esm.sh/tailwind-merge@3.7.0"
-  }
-}
-</script>
+
 <style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-pan-x:initial;--tw-pan-y:initial;--tw-pinch-zoom:initial;--tw-space-y-reverse:0;--tw-space-x-reverse:0;--tw-divide-x-reverse:0;--tw-border-style:solid;--tw-divide-y-reverse:0;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:"";--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0}}}@layer theme{:root,:host{--font-sans:"Poppins", "Avenir Next", "Segoe UI", sans-serif;--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-red-500:oklch(63.7% .237 25.331);--color-red-600:oklch(57.7% .245 27.325);--color-zinc-50:oklch(98.5% 0 none);--color-zinc-400:oklch(70.5% .015 286.067);--color-zinc-500:oklch(55.2% .016 285.938);--color-zinc-900:oklch(21% .006 285.885);--color-zinc-950:oklch(14.1% .005 285.823);--color-neutral-100:oklch(97% 0 none);--color-neutral-300:oklch(87% 0 none);--color-neutral-500:oklch(55.6% 0 none);--color-neutral-700:oklch(37.1% 0 none);--color-neutral-900:oklch(20.5% 0 none);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-sm:24rem;--container-md:28rem;--container-xl:36rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75 / 1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-5xl:3rem;--text-5xl--line-height:1;--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--tracking-tight:-.025em;--tracking-wide:.025em;--leading-tight:1.25;--leading-snug:1.375;--leading-normal:1.5;--radius-xs:.125rem;--radius-sm:.5rem;--radius-md:.75rem;--radius-lg:1rem;--radius-xl:1.25rem;--radius-2xl:1.5rem;--radius-3xl:1.75rem;--ease-out:cubic-bezier(0, 0, .2, 1);--ease-in-out:cubic-bezier(.4, 0, .2, 1);--animate-pulse:pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-paper:#fff;--color-card:#fff;--color-entry:#f7f8f9;--color-mist:#f3f4f6;--color-ink:#323232;--color-muted:#8d8d8d;--color-faint:#b0b0b0;--color-line:#e6e6e6;--color-accent:#187eee;--color-accent-fg:#fff;--color-tone-0:#c23b6e;--color-tone-1:#1f8a70;--color-tone-2:#d4892a;--color-tone-3:#6a5acd;--shadow-sheet:0 -12px 40px #3232321a;--ease-smooth:cubic-bezier(.22, 1, .36, 1)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{background:var(--color-paper);color:var(--color-ink);font-family:var(--font-sans);overscroll-behavior-x:none;font-size:1rem;line-height:1.5}h1,h2,h3{font-family:var(--font-sans);text-wrap:balance;letter-spacing:-.03em;font-weight:500}button:not(:disabled),[role=button]:not(:disabled){cursor:pointer}button:focus-visible,[role=button]:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}::selection{background:#187eee38}@supports (color:color-mix(in lab, red, red)){::selection{background:color-mix(in oklab, var(--color-accent) 22%, transparent)}}}@layer components;@layer utilities{.\@container{container-type:inline-size}.pointer-events-auto{pointer-events:auto}.collapse{visibility:collapse}.invisible{visibility:hidden}.visible{visibility:visible}.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.not-sr-only{clip-path:none;white-space:normal;width:auto;height:auto;margin:0;padding:0;position:static;overflow:visible}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.static{position:static}.sticky{position:sticky}.inset-0{inset:0}.right-1{right:var(--spacing)}.right-2{right:calc(var(--spacing) * 2)}.right-3{right:calc(var(--spacing) * 3)}.right-4{right:calc(var(--spacing) * 4)}.left-1{left:var(--spacing)}.left-2{left:calc(var(--spacing) * 2)}.left-3{left:calc(var(--spacing) * 3)}.left-4{left:calc(var(--spacing) * 4)}.isolate{isolation:isolate}.isolation-auto{isolation:auto}.z-\[60\]{z-index:60}.container{width:100%}@media (width>=40rem){.container{max-width:40rem}}@media (width>=48rem){.container{max-width:48rem}}@media (width>=64rem){.container{max-width:64rem}}@media (width>=80rem){.container{max-width:80rem}}@media (width>=96rem){.container{max-width:96rem}}.mx-auto{margin-inline:auto}.mt-0{margin-top:0}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-8{margin-top:calc(var(--spacing) * 8)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.-ml-8{margin-left:calc(var(--spacing) * -8)}.ml-px{margin-left:1px}.block{display:block}.contents{display:contents}.flex{display:flex}.flow-root{display:flow-root}.grid{display:grid}.hidden{display:none}.inline{display:inline}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.inline-grid{display:inline-grid}.inline-table{display:inline-table}.list-item{display:list-item}.table{display:table}.table-caption{display:table-caption}.table-cell{display:table-cell}.table-column{display:table-column}.table-column-group{display:table-column-group}.table-footer-group{display:table-footer-group}.table-header-group{display:table-header-group}.table-row{display:table-row}.table-row-group{display:table-row-group}.size-2{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2)}.size-3{width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3)}.size-3\.5{width:calc(var(--spacing) * 3.5);height:calc(var(--spacing) * 3.5)}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-9{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9)}.size-10{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.size-11{width:calc(var(--spacing) * 11);height:calc(var(--spacing) * 11)}.size-12{width:calc(var(--spacing) * 12);height:calc(var(--spacing) * 12)}.size-14{width:calc(var(--spacing) * 14);height:calc(var(--spacing) * 14)}.size-20{width:calc(var(--spacing) * 20);height:calc(var(--spacing) * 20)}.h-7{height:calc(var(--spacing) * 7)}.h-8{height:calc(var(--spacing) * 8)}.h-11{height:calc(var(--spacing) * 11)}.h-12{height:calc(var(--spacing) * 12)}.h-16{height:calc(var(--spacing) * 16)}.h-px{height:1px}.min-h-dvh{min-height:100dvh}.min-h-screen{min-height:100vh}.w-8{width:calc(var(--spacing) * 8)}.w-\[76px\]{width:76px}.w-full{width:100%}.max-w-full{max-width:100%}.max-w-md{max-width:var(--container-md)}.max-w-sm{max-width:var(--container-sm)}.max-w-xl{max-width:var(--container-xl)}.min-w-0{min-width:0}.flex-1{flex:1}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.border-collapse{border-collapse:collapse}.translate-none{translate:none}.scale-100{--tw-scale-x:100%;--tw-scale-y:100%;--tw-scale-z:100%;scale:var(--tw-scale-x) var(--tw-scale-y)}.scale-3d{scale:var(--tw-scale-x) var(--tw-scale-y) var(--tw-scale-z)}.scale-\[0\.25\]{scale:.25}.transform{transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,)}.animate-pulse{animation:var(--animate-pulse)}.cursor-pointer{cursor:pointer}.touch-pinch-zoom{--tw-pinch-zoom:pinch-zoom;touch-action:var(--tw-pan-x,) var(--tw-pan-y,) var(--tw-pinch-zoom,)}.resize{resize:both}.resize-none{resize:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-baseline{align-items:baseline}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.items-stretch{align-items:stretch}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-reverse>:not(:last-child)){--tw-space-y-reverse:1}:where(.space-x-reverse>:not(:last-child)){--tw-space-x-reverse:1}:where(.divide-x>:not(:last-child)){--tw-divide-x-reverse:0;border-inline-style:var(--tw-border-style);border-inline-start-width:calc(1px * var(--tw-divide-x-reverse));border-inline-end-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}:where(.divide-y>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(1px * var(--tw-divide-y-reverse));border-bottom-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-y-reverse>:not(:last-child)){--tw-divide-y-reverse:1}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-md{border-radius:var(--radius-md)}.rounded-xl{border-radius:var(--radius-xl)}.rounded-s{border-start-start-radius:.25rem;border-end-start-radius:.25rem}.rounded-ss{border-start-start-radius:.25rem}.rounded-e{border-start-end-radius:.25rem;border-end-end-radius:.25rem}.rounded-se{border-start-end-radius:.25rem}.rounded-ee{border-end-end-radius:.25rem}.rounded-es{border-end-start-radius:.25rem}.rounded-t{border-top-left-radius:.25rem;border-top-right-radius:.25rem}.rounded-t-2xl{border-top-left-radius:var(--radius-2xl);border-top-right-radius:var(--radius-2xl)}.rounded-t-3xl{border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl)}.rounded-l{border-top-left-radius:.25rem;border-bottom-left-radius:.25rem}.rounded-tl{border-top-left-radius:.25rem}.rounded-r{border-top-right-radius:.25rem;border-bottom-right-radius:.25rem}.rounded-tr{border-top-right-radius:.25rem}.rounded-b{border-bottom-right-radius:.25rem;border-bottom-left-radius:.25rem}.rounded-b-2xl{border-bottom-right-radius:var(--radius-2xl);border-bottom-left-radius:var(--radius-2xl)}.rounded-br{border-bottom-right-radius:.25rem}.rounded-bl{border-bottom-left-radius:.25rem}.border{border-style:var(--tw-border-style);border-width:1px}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-x{border-inline-style:var(--tw-border-style);border-inline-width:1px}.border-y{border-block-style:var(--tw-border-style);border-block-width:1px}.border-s{border-inline-start-style:var(--tw-border-style);border-inline-start-width:1px}.border-e{border-inline-end-style:var(--tw-border-style);border-inline-end-width:1px}.border-bs{border-block-start-style:var(--tw-border-style);border-block-start-width:1px}.border-be{border-block-end-style:var(--tw-border-style);border-block-end-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-l{border-left-style:var(--tw-border-style);border-left-width:1px}.border-accent{border-color:var(--color-accent)}.border-line{border-color:var(--color-line)}.border-neutral-300{border-color:var(--color-neutral-300)}.bg-\[\#1f8a70\]{background-color:#1f8a70}.bg-\[\#187eee\]{background-color:#187eee}.bg-\[\#c8ccd1\]{background-color:#c8ccd1}.bg-\[\#e3e5e8\]{background-color:#e3e5e8}.bg-\[\#e3f6ea\]{background-color:#e3f6ea}.bg-\[\#e4f1fc\]{background-color:#e4f1fc}.bg-\[\#e07a2f\]{background-color:#e07a2f}.bg-\[\#e11d2e\]{background-color:#e11d2e}.bg-\[\#fbf4e8\]{background-color:#fbf4e8}.bg-\[\#fdecd9\]{background-color:#fdecd9}.bg-accent{background-color:var(--color-accent)}.bg-black{background-color:var(--color-black)}.bg-black\/10{background-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.bg-black\/10{background-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.bg-card{background-color:var(--color-card)}.bg-entry{background-color:var(--color-entry)}.bg-ink{background-color:var(--color-ink)}.bg-ink\/30{background-color:#3232324d}@supports (color:color-mix(in lab, red, red)){.bg-ink\/30{background-color:color-mix(in oklab, var(--color-ink) 30%, transparent)}}.bg-mist{background-color:var(--color-mist)}.bg-paper{background-color:var(--color-paper)}.bg-tone-0{background-color:var(--color-tone-0)}.bg-tone-1{background-color:var(--color-tone-1)}.bg-tone-2{background-color:var(--color-tone-2)}.bg-tone-3{background-color:var(--color-tone-3)}.bg-white{background-color:var(--color-white)}.bg-zinc-50{background-color:var(--color-zinc-50)}.bg-repeat{background-repeat:repeat}.mask-no-clip{-webkit-mask-clip:no-clip;mask-clip:no-clip}.mask-repeat{-webkit-mask-repeat:repeat;mask-repeat:repeat}.fill-current{fill:currentColor}.fill-tone-2{fill:var(--color-tone-2)}.object-cover{object-fit:cover}.p-2{padding:calc(var(--spacing) * 2)}.p-3{padding:calc(var(--spacing) * 3)}.p-6{padding:calc(var(--spacing) * 6)}.p-8{padding:calc(var(--spacing) * 8)}.p-\[16px\]{padding:16px}.px-1{padding-inline:var(--spacing)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-3{padding-block:calc(var(--spacing) * 3)}.py-8{padding-block:calc(var(--spacing) * 8)}.pt-0{padding-top:0}.pt-0\.5{padding-top:calc(var(--spacing) * .5)}.pt-5{padding-top:calc(var(--spacing) * 5)}.pt-16{padding-top:calc(var(--spacing) * 16)}.pr-2{padding-right:calc(var(--spacing) * 2)}.pr-2\.5{padding-right:calc(var(--spacing) * 2.5)}.pr-3{padding-right:calc(var(--spacing) * 3)}.pr-3\.5{padding-right:calc(var(--spacing) * 3.5)}.pb-\[max\(1\.25rem\,env\(safe-area-inset-bottom\)\)\]{padding-bottom:max(1.25rem, env(safe-area-inset-bottom))}.pl-0{padding-left:0}.pl-0\.5{padding-left:calc(var(--spacing) * .5)}.pl-1{padding-left:var(--spacing)}.pl-4{padding-left:calc(var(--spacing) * 4)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[2rem\]{font-size:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.leading-none{--tw-leading:1;line-height:1}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-\[0\.2em\]{--tw-tracking:.2em;letter-spacing:.2em}.tracking-\[0\.18em\]{--tw-tracking:.18em;letter-spacing:.18em}.tracking-\[0\.22em\]{--tw-tracking:.22em;letter-spacing:.22em}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.text-balance{text-wrap:balance}.text-pretty{text-wrap:pretty}.text-wrap{text-wrap:wrap}.break-words{overflow-wrap:break-word}.text-clip{text-overflow:clip}.text-ellipsis{text-overflow:ellipsis}.text-\[\#1f8a70\]{color:#1f8a70}.text-\[\#187eee\]{color:#187eee}.text-\[\#e07a2f\]{color:#e07a2f}.text-accent{color:var(--color-accent)}.text-accent-fg{color:var(--color-accent-fg)}.text-accent-fg\/75{color:#ffffffbf}@supports (color:color-mix(in lab, red, red)){.text-accent-fg\/75{color:color-mix(in oklab, var(--color-accent-fg) 75%, transparent)}}.text-entry{color:var(--color-entry)}.text-ink{color:var(--color-ink)}.text-muted{color:var(--color-muted)}.text-neutral-500{color:var(--color-neutral-500)}.text-red-500{color:var(--color-red-500)}.text-red-600{color:var(--color-red-600)}.text-tone-0{color:var(--color-tone-0)}.text-tone-1{color:var(--color-tone-1)}.text-tone-2{color:var(--color-tone-2)}.text-white{color:var(--color-white)}.text-zinc-500{color:var(--color-zinc-500)}.text-zinc-900{color:var(--color-zinc-900)}.capitalize{text-transform:capitalize}.lowercase{text-transform:lowercase}.normal-case{text-transform:none}.uppercase{text-transform:uppercase}.italic{font-style:italic}.not-italic{font-style:normal}.diagonal-fractions{--tw-numeric-fraction:diagonal-fractions;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.lining-nums{--tw-numeric-figure:lining-nums;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.oldstyle-nums{--tw-numeric-figure:oldstyle-nums;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.ordinal{--tw-ordinal:ordinal;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.proportional-nums{--tw-numeric-spacing:proportional-nums;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.slashed-zero{--tw-slashed-zero:slashed-zero;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.stacked-fractions{--tw-numeric-fraction:stacked-fractions;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.normal-nums{font-variant-numeric:normal}.line-through{text-decoration-line:line-through}.no-underline{text-decoration-line:none}.overline{text-decoration-line:overline}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.subpixel-antialiased{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}.opacity-0{opacity:0}.opacity-70{opacity:.7}.opacity-100{opacity:1}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-\[inset_0_0_0_2px_\#d4892a\]{--tw-shadow:inset 0 0 0 2px var(--tw-shadow-color,#d4892a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-card{--tw-shadow:0 0 0 1px var(--tw-shadow-color,#3232320f);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-fab{--tw-shadow:0 8px 20px var(--tw-shadow-color,#187eee52);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-sheet{--tw-shadow:0 -12px 40px var(--tw-shadow-color,#3232321a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-2{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.inset-ring{--tw-inset-ring-shadow:inset 0 0 0 1px var(--tw-inset-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-white{--tw-ring-color:var(--color-white)}.outline,.outline-1{outline-style:var(--tw-outline-style);outline-width:1px}.-outline-offset-1{outline-offset:calc(1px * -1)}.outline-black{outline-color:var(--color-black)}.outline-black\/10{outline-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.outline-black\/10{outline-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.blur{--tw-blur:blur(8px);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.blur-\[4px\]{--tw-blur:blur(4px);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.blur-none{--tw-blur: ;filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.drop-shadow{--tw-drop-shadow-size:drop-shadow(0 1px 2px var(--tw-drop-shadow-color,#0000001a)) drop-shadow(0 1px 1px var(--tw-drop-shadow-color,#0000000f));--tw-drop-shadow:drop-shadow(0 1px 2px #0000001a) drop-shadow(0 1px 1px #0000000f);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.invert{--tw-invert:invert(100%);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.sepia{--tw-sepia:sepia(100%);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.filter{filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.filter\!{filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)!important}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.backdrop-grayscale{--tw-backdrop-grayscale:grayscale(100%);-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.backdrop-invert{--tw-backdrop-invert:invert(100%);-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.backdrop-sepia{--tw-backdrop-sepia:sepia(100%);-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\[box-shadow\]{transition-property:box-shadow;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\[opacity\,filter\,scale\]{transition-property:opacity,filter,scale;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\[scale\,background-color\]{transition-property:scale,background-color;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-\[scale\,opacity\,filter\]{transition-property:scale,opacity,filter;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-150{--tw-duration:.15s;transition-duration:.15s}.duration-300{--tw-duration:.3s;transition-duration:.3s}.ease-\[cubic-bezier\(0\.2\,0\,0\,1\)\]{--tw-ease:cubic-bezier(.2,0,0,1);transition-timing-function:cubic-bezier(.2,0,0,1)}.ease-out{--tw-ease:var(--ease-out);transition-timing-function:var(--ease-out)}.ease-smooth{--tw-ease:var(--ease-smooth);transition-timing-function:var(--ease-smooth)}.select-none{-webkit-user-select:none;user-select:none}:where(.divide-x-reverse>:not(:last-child)){--tw-divide-x-reverse:1}.ring-inset{--tw-ring-inset:inset}.placeholder\:text-faint::placeholder{color:var(--color-faint)}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:top-1\/2:after{content:var(--tw-content);top:50%}.after\:left-1\/2:after{content:var(--tw-content);left:50%}.after\:size-10:after{content:var(--tw-content);width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.after\:-translate-1\/2:after{content:var(--tw-content);--tw-translate-x:calc(calc(1 / 2 * 100%) * -1);--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.last\:border-b-0:last-child{border-bottom-style:var(--tw-border-style);border-bottom-width:0}@media (hover:hover){.hover\:bg-neutral-100:hover{background-color:var(--color-neutral-100)}.hover\:underline:hover{text-decoration-line:underline}.hover\:opacity-90:hover{opacity:.9}}.active\:scale-\[0\.96\]:active{scale:.96}.active\:scale-\[0\.98\]:active{scale:.98}.active\:not-disabled\:scale-\[0\.96\]:active:not(:disabled){scale:.96}.disabled\:cursor-wait:disabled{cursor:wait}.disabled\:no-underline:disabled{text-decoration-line:none}.disabled\:opacity-40:disabled{opacity:.4}@media (prefers-color-scheme:dark){.dark\:border-neutral-700{border-color:var(--color-neutral-700)}.dark\:bg-white\/20{background-color:#fff3}@supports (color:color-mix(in lab, red, red)){.dark\:bg-white\/20{background-color:color-mix(in oklab, var(--color-white) 20%, transparent)}}.dark\:bg-zinc-950{background-color:var(--color-zinc-950)}.dark\:text-zinc-50{color:var(--color-zinc-50)}.dark\:text-zinc-400{color:var(--color-zinc-400)}.dark\:outline-white\/10{outline-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.dark\:outline-white\/10{outline-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}@media (hover:hover){.dark\:hover\:bg-neutral-900:hover{background-color:var(--color-neutral-900)}}}}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}.safe-pad{padding-top:0;padding-bottom:max(7.5rem, calc(env(safe-area-inset-bottom) + 6.5rem));padding-left:1.25rem;padding-right:1.25rem}.sticky-bar{z-index:20;background:var(--color-paper);padding:max(1.25rem, env(safe-area-inset-top)) 1.25rem 1rem;margin-inline:-1.25rem;position:sticky;top:0}.sheet-overlay{z-index:40;background:#32323252;position:fixed;inset:0}@supports (color:color-mix(in lab, red, red)){.sheet-overlay{background:color-mix(in oklab, var(--color-ink) 32%, transparent)}}.sheet{z-index:50;border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl);background:var(--color-card);width:100%;max-width:36rem;max-height:min(92dvh,48rem);box-shadow:var(--shadow-sheet);inset-inline:0;outline:none;flex-direction:column;margin-inline:auto;display:flex;position:fixed;bottom:0}.sheet-handle{background:var(--color-line);border-radius:999px;flex:none;width:2.5rem;height:.25rem;margin:.75rem auto 0}.sheet-scroll{padding:.75rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));overflow-y:auto}.fab-wrap{z-index:30;pointer-events:none;inset-inline:0;position:fixed;bottom:0}.fab-inner{max-width:36rem;padding-inline:1.25rem;padding-bottom:max(1.25rem, env(safe-area-inset-bottom));justify-content:flex-end;margin-inline:auto;display:flex}.choice-grid{grid-template-columns:1fr 1fr;gap:.5rem;display:grid}.day-scroll{scrollbar-width:none;gap:.5rem;padding-bottom:.25rem;display:flex;overflow-x:auto}.day-scroll::-webkit-scrollbar{display:none}@property --tw-scale-x{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-y{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-z{syntax:"*";inherits:false;initial-value:1}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-pan-x{syntax:"*";inherits:false}@property --tw-pan-y{syntax:"*";inherits:false}@property --tw-pinch-zoom{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-ordinal{syntax:"*";inherits:false}@property --tw-slashed-zero{syntax:"*";inherits:false}@property --tw-numeric-figure{syntax:"*";inherits:false}@property --tw-numeric-spacing{syntax:"*";inherits:false}@property --tw-numeric-fraction{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@keyframes pulse{50%{opacity:.5}}
 /*$vite$:1*/
@@ -106,12 +70,14 @@
   transform: translateX(1.25rem);
 }
 </style>
+
 </head>
 <body>
 <div id="root"></div>
 <script type="module">
-import { StrictMode, useEffect, useState, useMemo } from "react";
+import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { jsx, jsxs } from "react/jsx-runtime";
 import {
   createUserWithEmailAndPassword, getAuth, onAuthStateChanged,
   signInWithEmailAndPassword, signOut
@@ -124,7 +90,7 @@ import {
 } from "firebase/firestore";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { Plus, Settings, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Drawer } from "vaul";
 
 const firebaseConfig = {
@@ -149,7 +115,6 @@ const useStore = create(persist((set, get) => ({
   homeCode: null,
   connection: "idle",
   setUid: (uid) => set({ uid, activeId: uid }),
-  setLocale: (locale) => set({ locale }),
 
   createHome: async (name) => {
     const uid = get().uid;
@@ -278,15 +243,18 @@ function useConnection(uid) {
 }
 
 function Logo({ className = "size-20" }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect x="8" y="16" width="36" height="32" rx="7" fill="none" stroke="#187EEE" strokeWidth="3.2"/>
-      <path d="M22 16.2V11.2M32 16.2V11.2" stroke="#187EEE" strokeWidth="3.2" strokeLinecap="round"/>
-    </svg>
-  );
+  return jsx("svg", {
+    viewBox: "0 0 64 64",
+    className,
+    "aria-hidden": "true",
+    children: [
+      jsx("rect", { x: "8", y: "16", width: "36", height: "32", rx: "7", fill: "none", stroke: "#187EEE", strokeWidth: "3.2" }),
+      jsx("path", { d: "M22 16.2V11.2M32 16.2V11.2", stroke: "#187EEE", strokeWidth: "3.2", strokeLinecap: "round" }),
+    ]
+  });
 }
 
-function LoadingScreen({ force = false }) {
+function LoadingScreen() {
   const homeId = useStore(s => s.homeId);
   const uid = useStore(s => s.uid);
   const [fresh, setFresh] = useState([]);
@@ -301,7 +269,6 @@ function LoadingScreen({ force = false }) {
         if (cancelled) return;
         setFresh(list);
         setReady(true);
-        // Mise à jour APRÈS affichage
         setTimeout(() => {
           if (!cancelled) useStore.getState().setLastSeen();
         }, list.length > 0 ? 2000 : 400);
@@ -313,29 +280,35 @@ function LoadingScreen({ force = false }) {
     return () => { cancelled = true; };
   }, [homeId, uid]);
 
-  return (
-    <main className="safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16 text-center">
-      <Logo />
-      <h1 className="mt-5 text-5xl text-ink">Foyer</h1>
-      <p className="mt-4 text-sm text-muted animate-pulse">Connexion…</p>
-
-      {ready && fresh.length > 0 && (
-        <div className="mt-8 w-full max-w-sm rounded-2xl bg-card px-4 py-4 text-left shadow-card">
-          <p className="text-sm font-medium text-ink">
-            {fresh.length} nouvelle{fresh.length > 1 ? "s" : ""} entrée{fresh.length > 1 ? "s" : ""}
-          </p>
-          <ul className="mt-3 space-y-1.5">
-            {fresh.slice(0, 6).map(e => (
-              <li key={e.id} className="text-sm">
-                <span className="font-medium text-ink">{e.text}</span>
-                <span className="text-muted"> · {e.authorName || "Quelqu’un"}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </main>
-  );
+  return jsxs("main", {
+    className: "safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16 text-center",
+    children: [
+      jsx(Logo, {}),
+      jsx("h1", { className: "mt-5 text-5xl text-ink", children: "Foyer" }),
+      jsx("p", { className: "mt-4 text-sm text-muted animate-pulse", children: "Connexion…" }),
+      ready && fresh.length > 0 && jsxs("div", {
+        className: "mt-8 w-full max-w-sm rounded-2xl bg-card px-4 py-4 text-left shadow-card",
+        children: [
+          jsx("p", {
+            className: "text-sm font-medium text-ink",
+            children: `${fresh.length} nouvelle${fresh.length > 1 ? "s" : ""} entrée${fresh.length > 1 ? "s" : ""}`
+          }),
+          jsx("ul", {
+            className: "mt-3 space-y-1.5",
+            children: fresh.slice(0, 6).map(e =>
+              jsxs("li", {
+                className: "text-sm",
+                children: [
+                  jsx("span", { className: "font-medium text-ink", children: e.text }),
+                  jsx("span", { className: "text-muted", children: ` · ${e.authorName || "Quelqu’un"}` }),
+                ]
+              }, e.id)
+            )
+          })
+        ]
+      })
+    ]
+  });
 }
 
 function AuthScreen() {
@@ -353,66 +326,70 @@ function AuthScreen() {
     } catch (e) { setErr(e.message); }
   }
 
-  return (
-    <main className="safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16">
-      <Logo />
-      <h1 className="mt-5 text-5xl text-ink">Foyer</h1>
-      <form onSubmit={submit} className="mt-8 w-full max-w-xs space-y-3">
-        <input className="h-12 w-full rounded-md bg-mist px-3" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
-        <input className="h-12 w-full rounded-md bg-mist px-3" type="password" placeholder="Mot de passe" value={pass} onChange={e => setPass(e.target.value)} />
-        {err && <p className="text-sm text-red-500">{err}</p>}
-        <button className="h-12 w-full rounded-full bg-accent text-accent-fg">{mode === "login" ? "Se connecter" : "Créer un compte"}</button>
-        <button type="button" className="text-sm text-muted" onClick={() => setMode(m => m === "login" ? "signup" : "login")}>
-          {mode === "login" ? "Créer un compte" : "Déjà un compte ?"}
-        </button>
-      </form>
-    </main>
-  );
+  return jsxs("main", {
+    className: "safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16",
+    children: [
+      jsx(Logo, {}),
+      jsx("h1", { className: "mt-5 text-5xl text-ink", children: "Foyer" }),
+      jsxs("form", {
+        onSubmit: submit,
+        className: "mt-8 w-full max-w-xs space-y-3",
+        children: [
+          jsx("input", { className: "h-12 w-full rounded-md bg-mist px-3", placeholder: "Email", value: email, onChange: e => setEmail(e.target.value) }),
+          jsx("input", { className: "h-12 w-full rounded-md bg-mist px-3", type: "password", placeholder: "Mot de passe", value: pass, onChange: e => setPass(e.target.value) }),
+          err && jsx("p", { className: "text-sm text-red-500", children: err }),
+          jsx("button", { className: "h-12 w-full rounded-full bg-accent text-accent-fg", children: mode === "login" ? "Se connecter" : "Créer un compte" }),
+          jsx("button", { type: "button", className: "text-sm text-muted", onClick: () => setMode(m => m === "login" ? "signup" : "login"), children: mode === "login" ? "Créer un compte" : "Déjà un compte ?" }),
+        ]
+      })
+    ]
+  });
 }
 
 function HomeScreen() {
   const entries = useStore(s => s.entries);
-  const profiles = useStore(s => s.profiles);
-  const uid = useStore(s => s.uid);
   const homeId = useStore(s => s.homeId);
   const connection = useStore(s => s.connection);
   const [composer, setComposer] = useState(null);
 
-  if (connection !== "connected") return <LoadingScreen force />;
-  if (!homeId) return <SetupScreen />;
+  if (connection !== "connected") return jsx(LoadingScreen, {});
+  if (!homeId) return jsx(SetupScreen, {});
 
-  return (
-    <main className="safe-pad mx-auto min-h-dvh w-full max-w-xl pb-24">
-      <header className="sticky-bar flex items-center justify-between py-4">
-        <div className="flex items-center gap-3">
-          <Logo className="size-12" />
-          <div>
-            <h1 className="text-3xl text-ink">Foyer</h1>
-            <p className="text-xs text-muted">CALENDRIER & LISTE</p>
-          </div>
-        </div>
-        <button onClick={() => signOut(auth)} className="text-sm text-muted">Sortir</button>
-      </header>
-
-      <div className="mt-4 space-y-3">
-        {entries.length === 0 && (
-          <div className="rounded-2xl bg-card p-6 text-center text-muted">Aucune entrée pour le moment</div>
-        )}
-        {entries.map(entry => (
-          <EntryCard key={entry.id} entry={entry} />
-        ))}
-      </div>
-
-      <button
-        onClick={() => setComposer({ text: "", date: new Date().toISOString().slice(0, 10), scope: "family" })}
-        className="fixed bottom-6 right-6 flex size-14 items-center justify-center rounded-full bg-accent text-accent-fg shadow-fab"
-      >
-        <Plus className="size-6" />
-      </button>
-
-      {composer && <Composer initial={composer} onClose={() => setComposer(null)} />}
-    </main>
-  );
+  return jsxs("main", {
+    className: "safe-pad mx-auto min-h-dvh w-full max-w-xl pb-24",
+    children: [
+      jsxs("header", {
+        className: "sticky-bar flex items-center justify-between py-4",
+        children: [
+          jsxs("div", {
+            className: "flex items-center gap-3",
+            children: [
+              jsx(Logo, { className: "size-12" }),
+              jsxs("div", {
+                children: [
+                  jsx("h1", { className: "text-3xl text-ink", children: "Foyer" }),
+                  jsx("p", { className: "text-xs text-muted", children: "CALENDRIER & LISTE" }),
+                ]
+              })
+            ]
+          }),
+          jsx("button", { onClick: () => signOut(auth), className: "text-sm text-muted", children: "Sortir" })
+        ]
+      }),
+      jsx("div", {
+        className: "mt-4 space-y-3",
+        children: entries.length === 0
+          ? jsx("div", { className: "rounded-2xl bg-card p-6 text-center text-muted", children: "Aucune entrée pour le moment" })
+          : entries.map(entry => jsx(EntryCard, { entry }, entry.id))
+      }),
+      jsx("button", {
+        onClick: () => setComposer({ text: "", date: new Date().toISOString().slice(0, 10), scope: "family" }),
+        className: "fixed bottom-6 right-6 flex size-14 items-center justify-center rounded-full bg-accent text-accent-fg shadow-fab",
+        children: jsx(Plus, { className: "size-6" })
+      }),
+      composer && jsx(Composer, { initial: composer, onClose: () => setComposer(null) })
+    ]
+  });
 }
 
 function EntryCard({ entry }) {
@@ -421,31 +398,38 @@ function EntryCard({ entry }) {
   const deleteEntry = useStore(s => s.deleteEntry);
   const [showComments, setShowComments] = useState(false);
 
-  return (
-    <div className="rounded-2xl bg-card p-4 shadow-card">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="font-medium text-ink">{entry.text}</p>
-          <p className="text-xs text-muted">{entry.date} {entry.time || ""}</p>
-        </div>
-        {entry.authorId === uid && (
-          <button onClick={() => deleteEntry(entry.id)} className="text-muted"><Trash2 className="size-4" /></button>
-        )}
-      </div>
-      <div className="mt-2 flex gap-1">
-        {["👍", "❤️", "✅"].map(emoji => {
-          const count = entry.reactions?.[emoji]?.length || 0;
-          return (
-            <button key={emoji} onClick={() => toggleReaction(entry.id, emoji)} className="rounded-full bg-mist px-2 py-0.5 text-xs">
-              {emoji} {count > 0 ? count : ""}
-            </button>
-          );
-        })}
-        <button onClick={() => setShowComments(s => !s)} className="text-xs text-muted ml-2">Commentaires</button>
-      </div>
-      {showComments && <Comments entryId={entry.id} />}
-    </div>
-  );
+  return jsxs("div", {
+    className: "rounded-2xl bg-card p-4 shadow-card",
+    children: [
+      jsxs("div", {
+        className: "flex items-start justify-between",
+        children: [
+          jsxs("div", {
+            children: [
+              jsx("p", { className: "font-medium text-ink", children: entry.text }),
+              jsx("p", { className: "text-xs text-muted", children: `${entry.date} ${entry.time || ""}` }),
+            ]
+          }),
+          entry.authorId === uid && jsx("button", { onClick: () => deleteEntry(entry.id), className: "text-muted", children: jsx(Trash2, { className: "size-4" }) })
+        ]
+      }),
+      jsxs("div", {
+        className: "mt-2 flex gap-1",
+        children: [
+          ["👍", "❤️", "✅"].map(emoji => {
+            const count = entry.reactions?.[emoji]?.length || 0;
+            return jsx("button", {
+              onClick: () => toggleReaction(entry.id, emoji),
+              className: "rounded-full bg-mist px-2 py-0.5 text-xs",
+              children: `${emoji} ${count > 0 ? count : ""}`
+            }, emoji);
+          }),
+          jsx("button", { onClick: () => setShowComments(s => !s), className: "text-xs text-muted ml-2", children: "Commentaires" })
+        ]
+      }),
+      showComments && jsx(Comments, { entryId: entry.id })
+    ]
+  });
 }
 
 function Comments({ entryId }) {
@@ -462,56 +446,68 @@ function Comments({ entryId }) {
     });
   }, [entryId, homeId]);
 
-  return (
-    <div className="mt-3 border-t pt-3">
-      {comments.map(c => (
-        <div key={c.id} className="flex justify-between text-sm py-1">
-          <span><b>{c.authorName}</b> {c.text}</span>
-          {c.authorId === uid && (
-            <button onClick={() => deleteComment(entryId, c.id, c.authorId)} className="text-muted text-xs">Suppr.</button>
-          )}
-        </div>
-      ))}
-      <form onSubmit={e => { e.preventDefault(); if (text.trim()) { addComment(entryId, text); setText(""); } }} className="mt-2 flex gap-2">
-        <input value={text} onChange={e => setText(e.target.value)} placeholder="Commentaire…" className="flex-1 h-9 rounded-md bg-mist px-2 text-sm" />
-        <button className="text-sm text-accent">Envoyer</button>
-      </form>
-    </div>
-  );
+  return jsxs("div", {
+    className: "mt-3 border-t pt-3",
+    children: [
+      comments.map(c => jsxs("div", {
+        className: "flex justify-between text-sm py-1",
+        children: [
+          jsxs("span", { children: [jsx("b", { children: c.authorName }), " ", c.text] }),
+          c.authorId === uid && jsx("button", {
+            onClick: () => deleteComment(entryId, c.id, c.authorId),
+            className: "text-muted text-xs",
+            children: "Suppr."
+          })
+        ]
+      }, c.id)),
+      jsxs("form", {
+        onSubmit: e => { e.preventDefault(); if (text.trim()) { addComment(entryId, text); setText(""); } },
+        className: "mt-2 flex gap-2",
+        children: [
+          jsx("input", { value: text, onChange: e => setText(e.target.value), placeholder: "Commentaire…", className: "flex-1 h-9 rounded-md bg-mist px-2 text-sm" }),
+          jsx("button", { className: "text-sm text-accent", children: "Envoyer" })
+        ]
+      })
+    ]
+  });
 }
 
 function Composer({ initial, onClose }) {
   const [entry, setEntry] = useState(initial);
   const saveEntry = useStore(s => s.saveEntry);
 
-  return (
-    <Drawer.Root open onOpenChange={o => !o && onClose()}>
-      <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 bg-black/40" />
-        <Drawer.Content className="fixed bottom-0 left-0 right-0 rounded-t-3xl bg-paper p-5">
-          <Drawer.Title className="text-xl">Nouvelle entrée</Drawer.Title>
-          <input
-            className="mt-4 h-12 w-full rounded-md bg-mist px-3"
-            placeholder="Titre"
-            value={entry.text}
-            onChange={e => setEntry({ ...entry, text: e.target.value })}
-          />
-          <input
-            type="date"
-            className="mt-3 h-12 w-full rounded-md bg-mist px-3"
-            value={entry.date}
-            onChange={e => setEntry({ ...entry, date: e.target.value })}
-          />
-          <button
-            className="mt-4 h-12 w-full rounded-full bg-accent text-accent-fg"
-            onClick={() => { saveEntry(entry); onClose(); }}
-          >
-            Enregistrer
-          </button>
-        </Drawer.Content>
-      </Drawer.Portal>
-    </Drawer.Root>
-  );
+  return jsx(Drawer.Root, {
+    open: true,
+    onOpenChange: o => !o && onClose(),
+    children: jsx(Drawer.Portal, {
+      children: [
+        jsx(Drawer.Overlay, { className: "fixed inset-0 bg-black/40" }),
+        jsxs(Drawer.Content, {
+          className: "fixed bottom-0 left-0 right-0 rounded-t-3xl bg-paper p-5",
+          children: [
+            jsx(Drawer.Title, { className: "text-xl", children: "Nouvelle entrée" }),
+            jsx("input", {
+              className: "mt-4 h-12 w-full rounded-md bg-mist px-3",
+              placeholder: "Titre",
+              value: entry.text,
+              onChange: e => setEntry({ ...entry, text: e.target.value })
+            }),
+            jsx("input", {
+              type: "date",
+              className: "mt-3 h-12 w-full rounded-md bg-mist px-3",
+              value: entry.date,
+              onChange: e => setEntry({ ...entry, date: e.target.value })
+            }),
+            jsx("button", {
+              className: "mt-4 h-12 w-full rounded-full bg-accent text-accent-fg",
+              onClick: () => { saveEntry(entry); onClose(); },
+              children: "Enregistrer"
+            })
+          ]
+        })
+      ]
+    })
+  });
 }
 
 function SetupScreen() {
@@ -521,27 +517,31 @@ function SetupScreen() {
   const [code, setCode] = useState("");
   const [mode, setMode] = useState("create");
 
-  return (
-    <main className="safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16 text-center">
-      <Logo />
-      <h1 className="mt-5 text-3xl">Ton foyer</h1>
-      <div className="mt-6 w-full max-w-xs space-y-3">
-        <input className="h-12 w-full rounded-md bg-mist px-3" placeholder="Ton prénom" value={name} onChange={e => setName(e.target.value)} />
-        {mode === "join" && (
-          <input className="h-12 w-full rounded-md bg-mist px-3" placeholder="Code" value={code} onChange={e => setCode(e.target.value)} />
-        )}
-        <button
-          className="h-12 w-full rounded-full bg-accent text-accent-fg"
-          onClick={() => mode === "create" ? createHome(name) : joinHome(code, name)}
-        >
-          {mode === "create" ? "Créer le foyer" : "Rejoindre"}
-        </button>
-        <button type="button" className="text-sm text-muted" onClick={() => setMode(m => m === "create" ? "join" : "create")}>
-          {mode === "create" ? "J’ai un code" : "Créer un nouveau foyer"}
-        </button>
-      </div>
-    </main>
-  );
+  return jsxs("main", {
+    className: "safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16 text-center",
+    children: [
+      jsx(Logo, {}),
+      jsx("h1", { className: "mt-5 text-3xl", children: "Ton foyer" }),
+      jsxs("div", {
+        className: "mt-6 w-full max-w-xs space-y-3",
+        children: [
+          jsx("input", { className: "h-12 w-full rounded-md bg-mist px-3", placeholder: "Ton prénom", value: name, onChange: e => setName(e.target.value) }),
+          mode === "join" && jsx("input", { className: "h-12 w-full rounded-md bg-mist px-3", placeholder: "Code", value: code, onChange: e => setCode(e.target.value) }),
+          jsx("button", {
+            className: "h-12 w-full rounded-full bg-accent text-accent-fg",
+            onClick: () => mode === "create" ? createHome(name) : joinHome(code, name),
+            children: mode === "create" ? "Créer le foyer" : "Rejoindre"
+          }),
+          jsx("button", {
+            type: "button",
+            className: "text-sm text-muted",
+            onClick: () => setMode(m => m === "create" ? "join" : "create"),
+            children: mode === "create" ? "J’ai un code" : "Créer un nouveau foyer"
+          })
+        ]
+      })
+    ]
+  });
 }
 
 function App() {
@@ -557,11 +557,11 @@ function App() {
 
   useConnection(user?.uid);
 
-  if (loading) return <LoadingScreen />;
-  return user ? <HomeScreen /> : <AuthScreen />;
+  if (loading) return jsx(LoadingScreen, {});
+  return user ? jsx(HomeScreen, {}) : jsx(AuthScreen, {});
 }
 
-createRoot(document.getElementById("root")).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById("root")).render(jsx(StrictMode, { children: jsx(App, {}) }));
 </script>
 </body>
 </html>
