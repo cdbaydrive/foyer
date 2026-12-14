@@ -286,29 +286,40 @@ function Logo({ className = "size-20" }) {
   );
 }
 
-function LoadingScreen() {
-  const connection = useStore(s => s.connection);
+function LoadingScreen({ force = false }) {
   const homeId = useStore(s => s.homeId);
   const uid = useStore(s => s.uid);
   const [fresh, setFresh] = useState([]);
-  const [shown, setShown] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (connection !== "connecting" || !homeId || !uid) return;
+    if (!homeId || !uid) return;
+    let cancelled = false;
     (async () => {
-      const list = await useStore.getState().fetchFreshEntries();
-      setFresh(list);
-      setShown(true);
-      setTimeout(() => useStore.getState().setLastSeen(), list.length ? 1500 : 300);
+      try {
+        const list = await useStore.getState().fetchFreshEntries();
+        if (cancelled) return;
+        setFresh(list);
+        setReady(true);
+        // Mise à jour APRÈS affichage
+        setTimeout(() => {
+          if (!cancelled) useStore.getState().setLastSeen();
+        }, list.length > 0 ? 2000 : 400);
+      } catch (err) {
+        console.error(err);
+        setReady(true);
+      }
     })();
-  }, [connection, homeId, uid]);
+    return () => { cancelled = true; };
+  }, [homeId, uid]);
 
   return (
     <main className="safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16 text-center">
       <Logo />
       <h1 className="mt-5 text-5xl text-ink">Foyer</h1>
       <p className="mt-4 text-sm text-muted animate-pulse">Connexion…</p>
-      {shown && fresh.length > 0 && (
+
+      {ready && fresh.length > 0 && (
         <div className="mt-8 w-full max-w-sm rounded-2xl bg-card px-4 py-4 text-left shadow-card">
           <p className="text-sm font-medium text-ink">
             {fresh.length} nouvelle{fresh.length > 1 ? "s" : ""} entrée{fresh.length > 1 ? "s" : ""}
@@ -367,7 +378,7 @@ function HomeScreen() {
   const connection = useStore(s => s.connection);
   const [composer, setComposer] = useState(null);
 
-  if (connection !== "connected") return <LoadingScreen />;
+  if (connection !== "connected") return <LoadingScreen force />;
   if (!homeId) return <SetupScreen />;
 
   return (
