@@ -309,6 +309,7 @@ var H = O()(A((e, t) => ({
     profiles: [],
     entries: [],
     vacations: [],
+    roles: {},
     activeId: null,
     locale: `fr`,
     ready: !1,
@@ -378,24 +379,22 @@ var H = O()(A((e, t) => ({
     },
     setRole: async (memberId, role) => {
         let {
-            homeId: r,
-            profiles: currentProfiles
+            homeId: r
         } = t();
         if (!r) return;
         const cleanRole = role || null;
-        // Optimistic
-        H.setState(s => ({
-            profiles: s.profiles.map(p => p.id === memberId ? { ...p, role: cleanRole } : p)
-        }));
+        H.setState(s => {
+            const newRoles = { ...s.roles };
+            if (cleanRole) newRoles[memberId] = cleanRole;
+            else delete newRoles[memberId];
+            return {
+                roles: newRoles,
+                profiles: s.profiles.map(p => p.id === memberId ? { ...p, role: cleanRole } : p)
+            };
+        });
         try {
-            // Store roles map on the home document (avoids member-doc permission issues)
-            const roles = {};
-            currentProfiles.forEach(p => {
-                if (p.role) roles[p.id] = p.role;
-            });
-            if (cleanRole) roles[memberId] = cleanRole;
-            else delete roles[memberId];
-            await x(m(R, `homes`, r), { roles });
+            const currentRoles = t().roles;
+            await x(m(R, `homes`, r), { roles: currentRoles });
         } catch (err) {
             console.error("setRole failed", err);
         }
@@ -519,7 +518,8 @@ function de(e) {
                 H.setState(s => ({
                     homeCode: d.code ?? null,
                     vacations: d.vacations || [],
-                    profiles: (s.profiles.length ? s.profiles : []).map(p => ({
+                    roles,
+                    profiles: s.profiles.map(p => ({
                         ...p,
                         role: roles[p.id] ?? null
                     }))
@@ -528,17 +528,14 @@ function de(e) {
             n && n();
             n = _(f(R, `homes`, a, `members`), t => {
                 let members = t.docs.map(e => e.data());
-                H.setState(s => {
-                    const rolesFromHome = {}; // roles will be applied by home listener
-                    return {
-                        profiles: members.map(m => {
-                            const existing = s.profiles.find(p => p.id === m.id);
-                            return { ...m, role: existing?.role || null };
-                        }),
-                        activeId: e,
-                        connection: `connected`
-                    };
-                })
+                H.setState(s => ({
+                    profiles: members.map(m => ({
+                        ...m,
+                        role: s.roles[m.id] || null
+                    })),
+                    activeId: e,
+                    connection: `connected`
+                }))
             });
             r && r();
             r = _(f(R, `homes`, a, `entries`), e => {
@@ -1306,6 +1303,7 @@ function Fe({
             onClick: () => s(e.id),
             "aria-label": u.delete,
             className: `absolute right-0 top-0 bottom-0 z-0 flex w-[76px] items-center justify-center bg-[#e11d2e] text-white`,
+            style: { height: '100%' },
             children: E(ae, {
                 className: `size-5`
             })
@@ -1317,6 +1315,7 @@ function Fe({
             },
             "aria-label": e.muted ? u.unmute : u.mute,
             className: `absolute left-0 top-0 bottom-0 z-0 flex w-[76px] items-center justify-center bg-[#e07a2f] text-white`,
+            style: { height: '100%' },
             children: E(bo, {
                 className: `size-5`
             })
