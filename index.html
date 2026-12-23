@@ -1299,7 +1299,7 @@ function Fe({
             type: `button`,
             onClick: () => s(e.id),
             "aria-label": u.delete,
-            className: `absolute right-0 top-0 bottom-0 flex w-[76px] items-center justify-center bg-[#e11d2e] text-white`,
+            className: `absolute right-0 inset-y-0 flex w-[76px] h-full items-center justify-center bg-[#e11d2e] text-white`,
             children: E(ae, {
                 className: `size-5`
             })
@@ -1310,7 +1310,7 @@ function Fe({
                 m(0);
             },
             "aria-label": e.muted ? u.unmute : u.mute,
-            className: `absolute left-0 top-0 bottom-0 flex w-[76px] items-center justify-center bg-[#e07a2f] text-white`,
+            className: `absolute left-0 inset-y-0 flex w-[76px] h-full items-center justify-center bg-[#e07a2f] text-white`,
             children: E(bo, {
                 className: `size-5`
             })
@@ -1358,14 +1358,14 @@ function Fe({
             }), D(`span`, {
                 className: `min-w-0 flex-1`,
                 children: [D(`span`, {
-                    className: `flex items-start gap-1.5 text-base font-semibold text-pretty ${isMuted ? `text-muted` : `text-ink`}`,
+                    className: `flex items-start gap-1.5 text-base font-semibold text-pretty ${isMuted ? `text-[#b0b4b8]` : `text-ink`}`,
                     children: [e.important ? E(ne, {
                         className: `mt-1 size-3.5 shrink-0 fill-tone-2 text-tone-2`,
                         "aria-label": u.important
                     }) : null, E(`span`, {
                         children: e.text
                     }), isMuted ? E(`span`, {
-                        className: `ml-2 inline-flex items-center rounded-full bg-[#1f2937] px-2 py-0.5 text-[10px] font-semibold text-white`,
+                        className: `ml-2 inline-flex items-center rounded-full bg-[#e5e7eb] px-2 py-0.5 text-[10px] font-semibold text-black`,
                         children: autoMuted && !e.muted ? u.vacationLabel : u.mutedLabel
                     }) : null]
                 }), e.notes ? E(`span`, {
@@ -1392,22 +1392,22 @@ function Fe({
             }), D(`span`, {
                 className: `flex shrink-0 flex-col items-end pt-0.5 text-right`,
                 children: [e.time ? E(`span`, {
-                    className: z(`text-xl font-semibold tabular-nums`, isMuted ? `text-muted` : `text-accent`),
+                    className: z(`text-xl font-semibold tabular-nums`, isMuted ? `text-[#b0b4b8]` : `text-accent`),
                     children: e.time
                 }) : null, w ? E(`span`, {
-                    className: z(`text-xs font-medium tabular-nums`, isMuted ? `text-muted` : `text-ink`, e.time ? `mt-0.5` : ``),
+                    className: z(`text-xs font-medium tabular-nums`, isMuted ? `text-[#b0b4b8]` : `text-ink`, e.time ? `mt-0.5` : ``),
                     children: w
                 }) : null, C ? E(`span`, {
                     className: z(`text-sm text-muted`, e.time || w ? `mt-1` : ``),
                     children: C
                 }) : null, e.repeat ? E(`span`, {
-                    className: z(`inline-flex items-center gap-1 text-xs font-semibold`, isMuted ? `text-muted` : `text-ink`, e.time || w || C ? `mt-1` : ``),
+                    className: z(`inline-flex items-center gap-1 text-xs font-semibold`, isMuted ? `text-[#b0b4b8]` : `text-ink`, e.time || w || C ? `mt-1` : ``),
                     children: [E(ee, {
                         className: `size-3.5`,
                         "aria-hidden": `true`
                     }), u[e.repeat]]
                 }) : null, e.subject ? D(`span`, {
-                    className: z(`inline-flex items-center gap-1 text-[11px] font-semibold`, e.time || w || C || e.repeat ? `mt-1` : ``, isMuted ? `text-muted` : Me[e.subject]),
+                    className: z(`inline-flex items-center gap-1 text-[11px] font-semibold`, e.time || w || C || e.repeat ? `mt-1` : ``, isMuted ? `text-[#b0b4b8]` : Me[e.subject]),
                     children: [E(`span`, {
                         "aria-hidden": `true`,
                         className: z(`size-2 rounded-full`, isMuted ? `bg-muted` : Ne[e.subject])
