@@ -1298,7 +1298,7 @@ function Fe({
         N = a === `only` ? `rounded-2xl` : a === `first` ? `rounded-t-2xl` : a === `last` ? `rounded-b-2xl` : ``;
     return D(`li`, {
         className: z(`relative overflow-hidden border-b border-line last:border-b-0`, N, S),
-        children: [f && M && p > 0 ? E(`button`, {
+        children: [f && M && p < 0 ? E(`button`, {
             type: `button`,
             onClick: () => s(e.id),
             "aria-label": u.delete,
@@ -1307,7 +1307,7 @@ function Fe({
             children: E(ae, {
                 className: `size-5`
             })
-        }) : null, f && M && p < 0 ? E(`button`, {
+        }) : null, f && M && p > 0 ? E(`button`, {
             type: `button`,
             onClick: () => {
                 muteFn(e.id);
