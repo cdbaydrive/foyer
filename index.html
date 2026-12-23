@@ -2282,7 +2282,7 @@ function Ye({
     let {
         locale: n,
         setLocale: r,
-        t: i
+        t: tr
     } = U(),
         vacations = H(e => e.vacations),
         setVacations = H(e => e.setVacations),
@@ -2307,15 +2307,15 @@ function Ye({
         onOpenChange: e => {
             e || t()
         },
-        title: i.settings,
-        description: i.settingsHint,
+        title: tr.settings,
+        description: tr.settingsHint,
         children: [E(`p`, {
             className: `text-xs text-muted`,
-            children: i.language
+            children: tr.language
         }), E(`div`, {
             className: `mt-2 grid grid-cols-3 gap-2`,
             role: `listbox`,
-            "aria-label": i.language,
+            "aria-label": tr.language,
             children: Je.map(e => {
                 let t = n === e.id;
                 return E(`button`, {
@@ -2331,18 +2331,18 @@ function Ye({
             className: `mt-8`,
             children: [E(`p`, {
                 className: `text-xs text-muted`,
-                children: i.vacations
+                children: tr.vacations
             }), E(`ul`, {
                 className: `mt-2 flex flex-col gap-2`,
                 children: vacations.map(v => E(`li`, {
                     className: `flex items-center justify-between rounded-xl bg-mist px-3 py-2 text-sm`,
                     children: [E(`span`, {
-                        children: `${v.type === `children` ? i.vacationChildren : v.type === `parents` ? i.vacationParents : i.vacationFamily} : ${v.start} → ${v.end}`
+                        children: `${v.type === `children` ? tr.vacationChildren : v.type === `parents` ? tr.vacationParents : tr.vacationFamily} : ${v.start} → ${v.end}`
                     }), E(`button`, {
                         type: `button`,
                         onClick: () => removePeriod(v.id),
                         className: `text-xs text-red-600`,
-                        children: i.remove
+                        children: tr.remove
                     })]
                 }, v.id))
             }), D(`div`, {
@@ -2352,9 +2352,9 @@ function Ye({
                     onChange: e => setType(e.target.value),
                     className: `h-11 rounded-md bg-mist px-3 text-sm text-ink`,
                     children: [
-                        E(`option`, { value: `children`, children: i.vacationChildren }),
-                        E(`option`, { value: `parents`, children: i.vacationParents }),
-                        E(`option`, { value: `family`, children: i.vacationFamily })
+                        E(`option`, { value: `children`, children: tr.vacationChildren }),
+                        E(`option`, { value: `parents`, children: tr.vacationParents }),
+                        E(`option`, { value: `family`, children: tr.vacationFamily })
                     ]
                 }), E(`input`, {
                     type: `date`,
@@ -2371,7 +2371,7 @@ function Ye({
                     onClick: addPeriod,
                     disabled: !start || !end || start > end,
                     className: `h-11 rounded-full bg-accent text-sm font-medium text-accent-fg disabled:opacity-40`,
-                    children: i.addVacation
+                    children: tr.addVacation
                 })]
             })]
         }), E(`div`, {
