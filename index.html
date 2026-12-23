@@ -378,17 +378,24 @@ var H = O()(A((e, t) => ({
     },
     setRole: async (memberId, role) => {
         let {
-            homeId: r
+            homeId: r,
+            profiles: currentProfiles
         } = t();
         if (!r) return;
         const cleanRole = role || null;
+        // Optimistic
         H.setState(s => ({
             profiles: s.profiles.map(p => p.id === memberId ? { ...p, role: cleanRole } : p)
         }));
         try {
-            await x(m(R, `homes`, r, `members`, memberId), {
-                role: cleanRole
+            // Store roles map on the home document (avoids member-doc permission issues)
+            const roles = {};
+            currentProfiles.forEach(p => {
+                if (p.role) roles[p.id] = p.role;
             });
+            if (cleanRole) roles[memberId] = cleanRole;
+            else delete roles[memberId];
+            await x(m(R, `homes`, r), { roles });
         } catch (err) {
             console.error("setRole failed", err);
         }
@@ -508,18 +515,23 @@ function de(e) {
             t && t();
             t = _(m(R, `homes`, a), e => {
                 let d = e.data() || {};
-                H.setState({
+                const roles = d.roles || {};
+                H.setState(s => ({
                     homeCode: d.code ?? null,
-                    vacations: d.vacations || []
-                })
+                    vacations: d.vacations || [],
+                    profiles: s.profiles.map(p => ({ ...p, role: roles[p.id] || p.role || null }))
+                }))
             });
             n && n();
             n = _(f(R, `homes`, a, `members`), t => {
-                let n = t.docs.map(e => e.data());
-                H.setState({
-                    profiles: n,
-                    activeId: e,
-                    connection: `connected`
+                let members = t.docs.map(e => e.data());
+                H.setState(s => {
+                    const roles = {}; // will be overwritten by home snapshot, but merge if already there
+                    return {
+                        profiles: members.map(m => ({ ...m, role: s.profiles.find(p => p.id === m.id)?.role || null })),
+                        activeId: e,
+                        connection: `connected`
+                    };
                 })
             });
             r && r();
@@ -1287,12 +1299,9 @@ function Fe({
             type: `button`,
             onClick: () => s(e.id),
             "aria-label": u.delete,
-            className: `absolute inset-0 flex items-stretch justify-end bg-[#e11d2e] text-white`,
-            children: E(`span`, {
-                className: `grid w-[76px] place-items-center`,
-                children: E(ae, {
-                    className: `size-5`
-                })
+            className: `absolute right-0 top-0 bottom-0 flex w-[76px] items-center justify-center bg-[#e11d2e] text-white`,
+            children: E(ae, {
+                className: `size-5`
             })
         }) : null, f && M && p > 0 ? E(`button`, {
             type: `button`,
@@ -1301,12 +1310,9 @@ function Fe({
                 m(0);
             },
             "aria-label": e.muted ? u.unmute : u.mute,
-            className: `absolute inset-0 flex items-stretch justify-start bg-[#e07a2f] text-white`,
-            children: E(`span`, {
-                className: `grid w-[76px] place-items-center`,
-                children: E(bo, {
-                    className: `size-5`
-                })
+            className: `absolute left-0 top-0 bottom-0 flex w-[76px] items-center justify-center bg-[#e07a2f] text-white`,
+            children: E(bo, {
+                className: `size-5`
             })
         }) : null, D(`div`, {
             role: `button`,
@@ -1359,7 +1365,7 @@ function Fe({
                     }) : null, E(`span`, {
                         children: e.text
                     }), isMuted ? E(`span`, {
-                        className: `ml-2 inline-flex items-center rounded-full bg-[#4b5563] px-2 py-0.5 text-[10px] font-semibold text-white`,
+                        className: `ml-2 inline-flex items-center rounded-full bg-[#1f2937] px-2 py-0.5 text-[10px] font-semibold text-white`,
                         children: autoMuted && !e.muted ? u.vacationLabel : u.mutedLabel
                     }) : null]
                 }), e.notes ? E(`span`, {
