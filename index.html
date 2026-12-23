@@ -1069,6 +1069,8 @@ function isAutoMuted(entry, vacations, profiles) {
 
     return false;
 }
+
+function Y(e, t = new Date) {
     let n = G(t);
     return e.date < n ? !0 : e.date > n || !e.time ? !1 : ye(e.date, e.time).getTime() <= t.getTime()
 }
