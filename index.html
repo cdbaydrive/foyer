@@ -2357,17 +2357,24 @@ function Ye({
                 children: tr.vacations
             }), E(`ul`, {
                 className: `mt-2 flex flex-col gap-2`,
-                children: vacations.map(v => E(`li`, {
-                    className: `flex items-center justify-between rounded-xl bg-mist px-3 py-2 text-sm`,
-                    children: [E(`span`, {
-                        children: `${v.type === `children` ? tr.vacationChildren : v.type === `parents` ? tr.vacationParents : tr.vacationFamily} : ${v.start} → ${v.end}`
-                    }), E(`button`, {
-                        type: `button`,
-                        onClick: () => removePeriod(v.id),
-                        className: `text-xs text-red-600`,
-                        children: tr.remove
-                    })]
-                }, v.id))
+                children: vacations.map(v => {
+                    const typeColor = v.type === `children` ? `#187eee` : v.type === `parents` ? `#e07a2f` : `#7c3aed`;
+                    const typeLabel = v.type === `children` ? tr.vacationChildren : v.type === `parents` ? tr.vacationParents : tr.vacationFamily;
+                    return E(`li`, {
+                        className: `flex items-center justify-between rounded-xl bg-mist px-3 py-2 text-sm`,
+                        children: [E(`span`, {
+                            children: [E(`span`, {
+                                style: { color: typeColor, fontWeight: 600 },
+                                children: typeLabel
+                            }), ` : ${v.start} → ${v.end}`]
+                        }), E(`button`, {
+                            type: `button`,
+                            onClick: () => removePeriod(v.id),
+                            className: `text-xs text-red-600`,
+                            children: tr.remove
+                        })]
+                    }, v.id);
+                })
             }), D(`div`, {
                 className: `mt-4 flex flex-col gap-2`,
                 children: [E(`select`, {
@@ -2379,11 +2386,17 @@ function Ye({
                         E(`option`, { value: `parents`, children: tr.vacationParents }),
                         E(`option`, { value: `family`, children: tr.vacationFamily })
                     ]
+                }), E(`label`, {
+                    className: `text-xs text-muted`,
+                    children: tr.start
                 }), E(`input`, {
                     type: `date`,
                     value: start,
                     onChange: e => setStart(e.target.value),
                     className: `h-11 rounded-md bg-mist px-3 text-sm text-ink`
+                }), E(`label`, {
+                    className: `text-xs text-muted`,
+                    children: tr.end
                 }), E(`input`, {
                     type: `date`,
                     value: end,
