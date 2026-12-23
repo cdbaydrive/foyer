@@ -519,16 +519,22 @@ function de(e) {
                 H.setState(s => ({
                     homeCode: d.code ?? null,
                     vacations: d.vacations || [],
-                    profiles: s.profiles.map(p => ({ ...p, role: roles[p.id] || p.role || null }))
+                    profiles: (s.profiles.length ? s.profiles : []).map(p => ({
+                        ...p,
+                        role: roles[p.id] ?? null
+                    }))
                 }))
             });
             n && n();
             n = _(f(R, `homes`, a, `members`), t => {
                 let members = t.docs.map(e => e.data());
                 H.setState(s => {
-                    const roles = {}; // will be overwritten by home snapshot, but merge if already there
+                    const rolesFromHome = {}; // roles will be applied by home listener
                     return {
-                        profiles: members.map(m => ({ ...m, role: s.profiles.find(p => p.id === m.id)?.role || null })),
+                        profiles: members.map(m => {
+                            const existing = s.profiles.find(p => p.id === m.id);
+                            return { ...m, role: existing?.role || null };
+                        }),
                         activeId: e,
                         connection: `connected`
                     };
@@ -1299,7 +1305,7 @@ function Fe({
             type: `button`,
             onClick: () => s(e.id),
             "aria-label": u.delete,
-            className: `absolute right-0 inset-y-0 flex w-[76px] h-full items-center justify-center bg-[#e11d2e] text-white`,
+            className: `absolute right-0 top-0 bottom-0 z-0 flex w-[76px] items-center justify-center bg-[#e11d2e] text-white`,
             children: E(ae, {
                 className: `size-5`
             })
@@ -1310,7 +1316,7 @@ function Fe({
                 m(0);
             },
             "aria-label": e.muted ? u.unmute : u.mute,
-            className: `absolute left-0 inset-y-0 flex w-[76px] h-full items-center justify-center bg-[#e07a2f] text-white`,
+            className: `absolute left-0 top-0 bottom-0 z-0 flex w-[76px] items-center justify-center bg-[#e07a2f] text-white`,
             children: E(bo, {
                 className: `size-5`
             })
@@ -1328,7 +1334,7 @@ function Fe({
             onClick: () => {
                 v.current ? v.current = !1 : p === 0 ? o(e) : m(0)
             },
-            className: z(`relative flex w-full items-start gap-3 px-4 py-3 text-left select-none`, M ? `` : N, S, e.important ? `shadow-[inset_0_0_0_2px_#d4892a]` : ``, h ? `` : `transition-transform duration-150 ease-smooth`),
+            className: z(`relative z-10 flex w-full items-start gap-3 px-4 py-3 text-left select-none bg-entry`, M ? `` : N, isMuted ? `bg-[#e8e9eb]` : S, e.important ? `shadow-[inset_0_0_0_2px_#d4892a]` : ``, h ? `` : `transition-transform duration-150 ease-smooth`),
             style: {
                 touchAction: `manipulation`,
                 WebkitTouchCallout: `none`,
