@@ -1899,7 +1899,8 @@ function Ke({
                     className: `absolute inset-0 cursor-pointer opacity-0`
                 })]
             }), l.endDate ? E(`div`, {
-                className: `col-span-2 mt-1 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
+                className: `mt-1 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
+                style: { gridColumn: "1 / -1" },
                 children: E(`span`, {
                     className: `text-sm font-semibold text-accent`,
                     children: c.daysShort(daysBetween(l.date, l.endDate))
@@ -1941,13 +1942,15 @@ function Ke({
                 pressed: !!l.durationMin || d === `duration`,
                 onClick: () => P(`duration`)
             }), l.durationMin ? E(`div`, {
-                className: `col-span-2 mt-1 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
+                className: `mt-1 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
+                style: { gridColumn: "1 / -1" },
                 children: E(`span`, {
                     className: `text-sm font-semibold text-accent`,
                     children: O(l.durationMin)
                 })
             }) : null, d === `duration` ? E(`div`, {
-                className: `col-span-2 mt-2`,
+                className: `mt-2`,
+                style: { gridColumn: "1 / -1" },
                 children: [E(`button`, {
                     type: `button`,
                     onClick: () => k(`duration`),
