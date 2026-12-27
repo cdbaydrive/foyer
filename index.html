@@ -1438,6 +1438,97 @@ function Fe({
     })
 }
 
+
+function CalendarMonth({ entries, month, onMonthChange, selectedDay, onSelectDay, onOpenEntry, profiles }) {
+    const { locale, t: c } = U();
+    const year = month.getFullYear();
+    const mon = month.getMonth();
+    const first = new Date(year, mon, 1);
+    const startDay = (first.getDay() + 6) % 7; // Monday first
+    const daysInMonth = new Date(year, mon + 1, 0).getDate();
+    const today = G();
+
+    const dayHasEntry = {};
+    entries.forEach(ent => {
+        const start = ent.date;
+        const end = ent.endDate || start;
+        for (let d = start; d <= end; ) {
+            dayHasEntry[d] = (dayHasEntry[d] || 0) + 1;
+            const dt = q(d);
+            dt.setDate(dt.getDate() + 1);
+            d = G(dt);
+            if (d > end) break;
+        }
+    });
+
+    const cells = [];
+    for (let i = 0; i < startDay; i++) cells.push(null);
+    for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${String(mon+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        cells.push(dateStr);
+    }
+
+    const monthLabel = F(first, locale === 'zh' ? 'yyyy年M月' : locale === 'en' ? 'MMMM yyyy' : 'MMMM yyyy', { locale: _e(locale) });
+
+    return D('div', {
+        className: 'mt-4 rounded-2xl bg-card p-3 shadow-card',
+        children: [
+            D('div', {
+                className: 'mb-3 flex items-center justify-between',
+                children: [
+                    E('button', {
+                        type: 'button',
+                        onClick: () => onMonthChange(new Date(year, mon - 1, 1)),
+                        className: 'grid size-8 place-items-center rounded-full bg-mist text-ink',
+                        children: '‹'
+                    }),
+                    E('span', {
+                        className: 'text-sm font-semibold text-ink',
+                        children: monthLabel
+                    }),
+                    E('button', {
+                        type: 'button',
+                        onClick: () => onMonthChange(new Date(year, mon + 1, 1)),
+                        className: 'grid size-8 place-items-center rounded-full bg-mist text-ink',
+                        children: '›'
+                    })
+                ]
+            }),
+            D('div', {
+                className: 'grid grid-cols-7 gap-1 text-center text-[10px] font-medium text-muted',
+                children: ['L','M','M','J','V','S','D'].map((d, i) => E('div', { children: d }, i))
+            }),
+            D('div', {
+                className: 'mt-1 grid grid-cols-7 gap-1',
+                children: cells.map((dateStr, i) => {
+                    if (!dateStr) return E('div', { key: i });
+                    const day = dateStr.slice(8);
+                    const count = dayHasEntry[dateStr] || 0;
+                    const isToday = dateStr === today;
+                    const isSelected = dateStr === selectedDay;
+                    return E('button', {
+                        type: 'button',
+                        key: dateStr,
+                        onClick: () => onSelectDay(dateStr === selectedDay ? null : dateStr),
+                        className: z(
+                            'relative flex h-10 flex-col items-center justify-center rounded-lg text-sm',
+                            isSelected ? 'bg-accent text-accent-fg' : isToday ? 'bg-accent/15 font-semibold text-accent' : 'text-ink',
+                            count && !isSelected ? 'font-medium' : ''
+                        ),
+                        children: [
+                            E('span', { children: day }),
+                            count ? E('span', {
+                                className: z('absolute bottom-1 size-1.5 rounded-full', isSelected ? 'bg-white' : 'bg-accent')
+                            }) : null
+                        ]
+                    });
+                })
+            })
+        ]
+    });
+}
+
+
 function Ie({
     date: e,
     today: t,
@@ -2483,6 +2574,9 @@ function Qe() {
         } = U(),
         [l, u] = i(`all`),
         [mine, setMine] = i(!1),
+        [view, setView] = i(`list`),
+        [calMonth, setCalMonth] = i(new Date()),
+        [selectedDay, setSelectedDay] = i(null),
         [d, f] = i(null),
         [p, m] = i(!1),
         [h, g] = i(!1),
@@ -2555,14 +2649,25 @@ function Qe() {
                         })]
                     }), D(`div`, {
                         className: `flex flex-col items-end gap-2`,
-                        children: [E(`button`, {
-                            type: `button`,
-                            onClick: () => g(!0),
-                            "aria-label": c.settings,
-                            className: `grid size-9 place-items-center rounded-full bg-card text-ink shadow-card`,
-                            children: E(te, {
-                                className: `size-4`
-                            })
+                        children: [D(`div`, {
+                            className: `flex items-center gap-2`,
+                            children: [E(`button`, {
+                                type: `button`,
+                                onClick: () => setView(v => v === `list` ? `calendar` : `list`),
+                                "aria-label": view === `calendar` ? `Liste` : `Calendrier`,
+                                className: z(`grid size-9 place-items-center rounded-full shadow-card`, view === `calendar` ? `bg-accent text-accent-fg` : `bg-card text-ink`),
+                                children: E(M, {
+                                    className: `size-4`
+                                })
+                            }), E(`button`, {
+                                type: `button`,
+                                onClick: () => g(!0),
+                                "aria-label": c.settings,
+                                className: `grid size-9 place-items-center rounded-full bg-card text-ink shadow-card`,
+                                children: E(te, {
+                                    className: `size-4`
+                                })
+                            })]
                         }), D(`div`, {
                             className: `flex items-center gap-2`,
                             children: [D(`button`, {
@@ -2615,8 +2720,20 @@ function Qe() {
                         })]
                     })]
                 })]
-            }), E(Le, {
+            }), view === `calendar` ? E(CalendarMonth, {
                 entries: v,
+                month: calMonth,
+                onMonthChange: setCalMonth,
+                selectedDay: selectedDay,
+                onSelectDay: setSelectedDay,
+                onOpenEntry: f,
+                profiles: e
+            }) : null, E(Le, {
+                entries: selectedDay && view === `calendar` ? v.filter(ent => {
+                    const d = ent.date;
+                    const end = ent.endDate || d;
+                    return selectedDay >= d && selectedDay <= end;
+                }) : v,
                 profiles: e,
                 onOpen: e => f({
                     id: e.id,
