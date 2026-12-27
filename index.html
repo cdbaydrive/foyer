@@ -1580,7 +1580,28 @@ function CalendarMonth({ entries, month, onMonthChange, selectedDay, onSelectDay
                     return E('button', {
                         type: 'button',
                         key: dateStr,
-                        onClick: () => onSelectDay(dateStr === selectedDay ? null : dateStr),
+                        onClick: () => {
+                            onSelectDay(dateStr);
+                            if (onOpenEntry) {
+                                onOpenEntry({
+                                    text: '',
+                                    notes: '',
+                                    date: dateStr,
+                                    endDate: null,
+                                    time: null,
+                                    durationMin: null,
+                                    reminder: false,
+                                    scope: 'family',
+                                    ownerId: null,
+                                    assigneeIds: [],
+                                    authorId: null,
+                                    audienceIds: [],
+                                    repeat: null,
+                                    important: false,
+                                    subject: null
+                                });
+                            }
+                        },
                         className: z('cal-day flex flex-col items-center rounded-lg', isSelected ? 'bg-accent/10' : ''),
                         children: [
                             E('span', {
@@ -2816,7 +2837,14 @@ function Qe() {
                 onMonthChange: setCalMonth,
                 selectedDay: selectedDay,
                 onSelectDay: setSelectedDay,
-                onOpenEntry: f,
+                onOpenEntry: (entry) => {
+                    if (a) f({
+                        ...entry,
+                        ownerId: a,
+                        assigneeIds: [a],
+                        authorId: a
+                    });
+                },
                 profiles: e
             }) : null, E(Le, {
                 entries: selectedDay && view === `calendar` ? v.filter(ent => {
