@@ -1495,11 +1495,13 @@ function CalendarMonth({ entries, month, onMonthChange, selectedDay, onSelectDay
                 ]
             }),
             D('div', {
-                className: 'grid grid-cols-7 gap-1 text-center text-[10px] font-medium text-muted',
+                className: 'text-center text-[10px] font-medium text-muted',
+                style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.25rem' },
                 children: ['L','M','M','J','V','S','D'].map((d, i) => E('div', { children: d }, i))
             }),
             D('div', {
-                className: 'mt-1 grid grid-cols-7 gap-1',
+                className: 'mt-1',
+                style: { display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.25rem' },
                 children: cells.map((dateStr, i) => {
                     if (!dateStr) return E('div', { key: i });
                     const day = dateStr.slice(8);
