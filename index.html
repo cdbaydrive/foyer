@@ -1528,22 +1528,37 @@ function CalendarMonth({ entries, month, onMonthChange, selectedDay, onSelectDay
         className: 'mt-4 rounded-2xl bg-card p-3 shadow-card',
         children: [
             D('div', {
-                className: 'mb-3 flex items-center justify-between',
+                className: 'mb-3 flex items-center justify-between gap-2',
                 children: [
                     E('button', {
                         type: 'button',
                         onClick: () => onMonthChange(new Date(year, mon - 1, 1)),
-                        className: 'grid size-8 place-items-center rounded-full bg-mist text-ink',
+                        className: 'grid size-11 place-items-center rounded-full bg-mist text-ink text-xl font-medium',
                         children: '‹'
                     }),
-                    E('span', {
-                        className: 'text-base font-semibold text-ink',
-                        children: monthLabel
+                    D('div', {
+                        className: 'flex flex-1 items-center justify-center gap-3',
+                        children: [
+                            E('span', {
+                                className: 'text-base font-semibold text-ink',
+                                children: monthLabel
+                            }),
+                            E('button', {
+                                type: 'button',
+                                onClick: () => {
+                                    const now = new Date();
+                                    onMonthChange(new Date(now.getFullYear(), now.getMonth(), 1));
+                                    onSelectDay(G());
+                                },
+                                className: 'h-8 rounded-full bg-accent px-3 text-xs font-medium text-accent-fg',
+                                children: c.today
+                            })
+                        ]
                     }),
                     E('button', {
                         type: 'button',
                         onClick: () => onMonthChange(new Date(year, mon + 1, 1)),
-                        className: 'grid size-8 place-items-center rounded-full bg-mist text-ink',
+                        className: 'grid size-11 place-items-center rounded-full bg-mist text-ink text-xl font-medium',
                         children: '›'
                     })
                 ]
@@ -1575,11 +1590,20 @@ function CalendarMonth({ entries, month, onMonthChange, selectedDay, onSelectDay
                             D('div', {
                                 className: 'w-full',
                                 children: [
-                                    ...visible.map((ent, idx) => E('span', {
-                                        key: idx,
-                                        className: z('cal-pill', ent.important ? 'important' : ent.scope === 'family' ? 'family' : ''),
-                                        children: (ent.text || '').slice(0, 12)
-                                    })),
+                                    ...visible.map((ent, idx) => {
+                                        const assignees = Z(ent);
+                                        const firstId = assignees[0];
+                                        const profile = profiles.find(p => p.id === firstId);
+                                        const tone = profile ? profile.tone : 0;
+                                        const colors = ['#c23b6e','#1f8a70','#d4892a','#6a5acd'];
+                                        const bg = colors[tone % 4] || '#1a73e8';
+                                        return E('span', {
+                                            key: idx,
+                                            className: 'cal-pill',
+                                            style: { background: bg + '22', color: bg, border: '1px solid ' + bg + '44' },
+                                            children: (ent.text || '').slice(0, 12)
+                                        });
+                                    }),
                                     extra > 0 ? E('span', {
                                         className: 'cal-pill',
                                         style: { background: '#f3f4f6', color: '#6b7280' },
