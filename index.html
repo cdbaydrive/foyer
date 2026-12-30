@@ -1144,24 +1144,14 @@ function isAutoMuted(entry, vacations, profiles) {
         if (p?.role) roles.add(p.role);
     });
 
-    // Date range of the entry (multi-day aware)
-    const start = entry.date;
-    const end = (entry.endDate && entry.endDate > entry.date) ? entry.endDate : entry.date;
-    const overlaps = (v) => !(end < v.start || start > v.end);
-
     // Family periods mute everyone
-    if (vacations.some(v => v.type === "family" && overlaps(v))) return true;
-
-    // Role-specific vacations only mute non-family (personal) entries.
-    // A common/family entry that includes children (or parents) on vacation
-    // must still display normally.
-    if (entry.scope === "family") return false;
+    if (vacations.some(v => v.type === "family" && entry.date >= v.start && entry.date <= v.end)) return true;
 
     // Children periods mute if any assignee is child
-    if (roles.has("child") && vacations.some(v => v.type === "children" && overlaps(v))) return true;
+    if (roles.has("child") && vacations.some(v => v.type === "children" && entry.date >= v.start && entry.date <= v.end)) return true;
 
     // Parents periods mute if any assignee is parent
-    if (roles.has("parent") && vacations.some(v => v.type === "parents" && overlaps(v))) return true;
+    if (roles.has("parent") && vacations.some(v => v.type === "parents" && entry.date >= v.start && entry.date <= v.end)) return true;
 
     return false;
 }
