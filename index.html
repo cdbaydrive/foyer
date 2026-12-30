@@ -1157,8 +1157,14 @@ function isAutoMuted(entry, vacations, profiles) {
 }
 
 function Y(e, t = new Date) {
-    let n = G(t);
-    return e.date < n ? !0 : e.date > n || !e.time ? !1 : ye(e.date, e.time).getTime() <= t.getTime()
+    let today = G(t);
+    let end = (e.endDate && e.endDate > e.date) ? e.endDate : e.date;
+    if (end < today) return true;
+    if (end > today) return false;
+    // On the end day: for multi-day events, stay valid the whole day; for single-day, check time if present
+    if (e.endDate && e.endDate > e.date) return false;
+    if (!e.time) return false;
+    return ye(e.date, e.time).getTime() <= t.getTime();
 }
 
 function X(e, t, n) {
