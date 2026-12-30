@@ -2552,11 +2552,13 @@ function Ye({
                 children: vacations.map(v => {
                     const typeColor = v.type === `children` ? `#187eee` : v.type === `parents` ? `#e07a2f` : `#7c3aed`;
                     const typeLabel = v.type === `children` ? tr.vacationChildren : v.type === `parents` ? tr.vacationParents : tr.vacationFamily;
+                    const expired = v.end < G();
                     return E(`li`, {
-                        className: `flex items-center justify-between rounded-xl bg-mist px-3 py-2 text-sm`,
+                        className: z(`flex items-center justify-between rounded-xl px-3 py-2 text-sm`, expired ? `bg-[#f0f0f0] opacity-60` : `bg-mist`),
                         children: [E(`span`, {
+                            className: expired ? `text-muted` : ``,
                             children: [E(`span`, {
-                                style: { color: typeColor, fontWeight: 600 },
+                                style: { color: expired ? `#8d8d8d` : typeColor, fontWeight: 600 },
                                 children: typeLabel
                             }), ` : ${v.start} → ${v.end}`]
                         }), E(`button`, {
