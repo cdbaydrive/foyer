@@ -2716,7 +2716,8 @@ function Qe() {
         }), [r, a, l, mine]),
         y = v.filter(e => !Y(e)).length;
     if (conn !== `connected` && conn !== `error`) return D(`main`, {
-        className: `safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center pt-16 text-center`,
+        className: `safe-pad mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center justify-center text-center`,
+        style: { transform: `translateY(20vh)` },
         children: [E(V, {
             className: `size-20`
         }), E(`h1`, {
