@@ -2020,392 +2020,380 @@ function Ke({
     function ae() {
         l.text.trim() ? (a(l), t()) : v(c.writeFirst)
     }
-    return E(`div`, {
-        className: `fixed inset-0 z-[60] flex flex-col bg-paper`,
-        children: [D(`header`, {
-            className: `flex items-center justify-between px-5 pt-5 pb-3 border-b border-line`,
-            children: [E(`h1`, {
-                className: `text-2xl text-ink`,
-                children: S ? c.edit : c.newEntry
-            }), E(`button`, {
-                type: `button`,
-                onClick: t,
-                className: `grid size-9 place-items-center rounded-full text-ink`,
-                children: `✕`
-            })]
-        }), E(`div`, {
-            className: `flex-1 overflow-y-auto px-5 py-4`,
-            children: [E(`label`, {
-                className: `text-xs text-muted`,
-                htmlFor: `entry-title`,
-                children: c.title
-            }), E(`input`, {
-                id: `entry-title`,
-                value: l.text,
-                onChange: e => u(t => ({
-                    ...t,
-                    text: e.target.value
-                })),
-                placeholder: c.write,
-                className: `mt-1 h-12 w-full rounded-md bg-mist px-3 text-base font-medium text-ink placeholder:text-faint`
-            }), E(`label`, {
-                className: `mt-4 block text-xs text-muted`,
-                htmlFor: `entry-notes`,
-                children: c.notes
-            }), E(`textarea`, {
-                id: `entry-notes`,
-                value: l.notes ?? ``,
-                onChange: e => u(t => ({
-                    ...t,
-                    notes: e.target.value
-                })),
-                placeholder: c.notesHint,
-                rows: 3,
-                className: `mt-1 w-full resize-none rounded-md bg-mist px-3 py-3 text-base text-ink placeholder:text-faint`
-            }), E(`p`, {
-                className: `mt-6 text-xs font-medium text-muted`,
-                children: c.date
-            }), D(`div`, {
-                className: `choice-grid mt-2`,
-                children: [D(`div`, {
-                    className: `relative`,
-                    children: [E($, {
-                        label: c.date,
-                        value: xe(l.date, s),
-                        icon: E(M, {
-                            className: `size-3.5`
-                        }),
-                        pressed: l.date !== G(),
-                        onClick: () => {}
-                    }), E(`input`, {
-                        type: `date`,
-                        "aria-label": c.date,
-                        value: l.date,
-                        onChange: e => {
-                            let t = e.target.value;
-                            t && u(e => ({
-                                ...e,
-                                date: t,
-                                endDate: e.endDate && e.endDate > t ? e.endDate : null
-                            }))
-                        },
-                        onClick: e => {
-                            try {
-                                e.currentTarget.showPicker && e.currentTarget.showPicker()
-                            } catch {}
-                        },
-                        className: `absolute inset-0 cursor-pointer opacity-0`
-                    })]
-                }), D(`div`, {
-                    className: `relative`,
-                    children: [E($, {
-                        label: c.end,
-                        value: l.endDate ? xe(l.endDate, s) : c.none,
-                        icon: E(M, {
-                            className: `size-3.5`
-                        }),
-                        pressed: !!l.endDate,
-                        onClick: () => {}
-                    }), E(`input`, {
-                        type: `date`,
-                        "aria-label": c.end,
-                        min: l.date,
-                        value: l.endDate ?? ``,
-                        onChange: e => {
-                            let t = e.target.value;
-                            u(e => ({
-                                ...e,
-                                endDate: t && t > e.date ? t : null
-                            }))
-                        },
-                        onClick: e => {
-                            try {
-                                e.currentTarget.showPicker && e.currentTarget.showPicker()
-                            } catch {}
-                        },
-                        className: `absolute inset-0 cursor-pointer opacity-0`
-                    })]
-                })]
-            }), l.endDate ? E(`div`, {
-                className: `mt-2 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
-                children: E(`span`, {
-                    className: `text-sm font-semibold text-accent`,
-                    children: c.daysShort(daysBetween(l.date, l.endDate))
-                })
-            }) : null, E(`p`, {
-                className: `mt-6 text-xs font-medium text-muted`,
-                children: c.time
-            }), D(`div`, {
-                className: `choice-grid mt-2`,
-                children: [D(`div`, {
-                    className: `relative`,
-                    children: [E($, {
-                        label: c.time,
-                        value: l.time ?? c.choose,
-                        icon: E(N, {
-                            className: `size-3.5`
-                        }),
-                        pressed: !!l.time,
-                        onClick: () => {}
-                    }), E(`input`, {
-                        type: `time`,
-                        "aria-label": c.time,
-                        value: l.time ?? ``,
-                        onChange: e => {
-                            let t = e.target.value;
-                            u(prev => ({
-                                ...prev,
-                                time: t || null
-                            }))
-                        },
-                        onClick: e => {
-                            try {
-                                e.currentTarget.showPicker && e.currentTarget.showPicker()
-                            } catch {}
-                        },
-                        className: `absolute inset-0 cursor-pointer opacity-0`
-                    })]
-                }), E($, {
-                    label: c.duration,
-                    value: l.durationMin ? O(l.durationMin) : c.choose,
-                    icon: E(ie, {
+    return D(Q, {
+        open: !0,
+        onOpenChange: e => {
+            e || t()
+        },
+        title: S ? c.edit : c.newEntry,
+        description: c.composerHint,
+        children: [E(`label`, {
+            className: `text-xs text-muted`,
+            htmlFor: `entry-title`,
+            children: c.title
+        }), E(`input`, {
+            id: `entry-title`,
+            value: l.text,
+            onChange: e => u(t => ({
+                ...t,
+                text: e.target.value
+            })),
+            placeholder: c.write,
+            className: `mt-1 h-12 w-full rounded-md bg-mist px-3 text-base font-medium text-ink placeholder:text-faint`
+        }), E(`label`, {
+            className: `mt-3 block text-xs text-muted`,
+            htmlFor: `entry-notes`,
+            children: c.notes
+        }), E(`textarea`, {
+            id: `entry-notes`,
+            value: l.notes ?? ``,
+            onChange: e => u(t => ({
+                ...t,
+                notes: e.target.value
+            })),
+            placeholder: c.notesHint,
+            rows: 2,
+            className: `mt-1 w-full resize-none rounded-md bg-mist px-3 py-2 text-base text-ink placeholder:text-faint`
+        }), E(`p`, {
+            className: `mt-5 text-xs font-medium text-muted`,
+            children: c.date
+        }), D(`div`, {
+            className: `choice-grid mt-2`,
+            children: [D(`div`, {
+                className: `relative`,
+                children: [E($, {
+                    label: c.date,
+                    value: xe(l.date, s),
+                    icon: E(M, {
                         className: `size-3.5`
                     }),
-                    pressed: !!l.durationMin || d === `duration`,
-                    onClick: () => P(`duration`)
+                    pressed: l.date !== G(),
+                    onClick: () => {}
+                }), E(`input`, {
+                    type: `date`,
+                    "aria-label": c.date,
+                    value: l.date,
+                    onChange: e => {
+                        let t = e.target.value;
+                        t && u(e => ({
+                            ...e,
+                            date: t,
+                            endDate: e.endDate && e.endDate > t ? e.endDate : null
+                        }))
+                    },
+                    onClick: e => {
+                        try {
+                            e.currentTarget.showPicker && e.currentTarget.showPicker()
+                        } catch {}
+                    },
+                    className: `absolute inset-0 cursor-pointer opacity-0`
                 })]
-            }), l.durationMin ? E(`div`, {
-                className: `mt-2 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
-                children: E(`span`, {
-                    className: `text-sm font-semibold text-accent`,
-                    children: O(l.durationMin)
-                })
-            }) : null, d === `duration` ? E(`div`, {
-                className: `mt-3`,
-                children: [E(`button`, {
+            }), D(`div`, {
+                className: `relative`,
+                children: [E($, {
+                    label: c.end,
+                    value: l.endDate ? xe(l.endDate, s) : c.none,
+                    icon: E(M, {
+                        className: `size-3.5`
+                    }),
+                    pressed: !!l.endDate,
+                    onClick: () => {}
+                }), E(`input`, {
+                    type: `date`,
+                    "aria-label": c.end,
+                    min: l.date,
+                    value: l.endDate ?? ``,
+                    onChange: e => {
+                        let t = e.target.value;
+                        u(e => ({
+                            ...e,
+                            endDate: t && t > e.date ? t : null
+                        }))
+                    },
+                    onClick: e => {
+                        try {
+                            e.currentTarget.showPicker && e.currentTarget.showPicker()
+                        } catch {}
+                    },
+                    className: `absolute inset-0 cursor-pointer opacity-0`
+                })]
+            })]
+        }), l.endDate ? E(`div`, {
+            className: `mt-2 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
+            children: E(`span`, {
+                className: `text-sm font-semibold text-accent`,
+                children: c.daysShort(daysBetween(l.date, l.endDate))
+            })
+        }) : null, E(`p`, {
+            className: `mt-5 text-xs font-medium text-muted`,
+            children: c.time
+        }), D(`div`, {
+            className: `choice-grid mt-2`,
+            children: [D(`div`, {
+                className: `relative`,
+                children: [E($, {
+                    label: c.time,
+                    value: l.time ?? c.choose,
+                    icon: E(N, {
+                        className: `size-3.5`
+                    }),
+                    pressed: !!l.time,
+                    onClick: () => {}
+                }), E(`input`, {
+                    type: `time`,
+                    "aria-label": c.time,
+                    value: l.time ?? ``,
+                    onChange: e => {
+                        let t = e.target.value;
+                        u(prev => ({
+                            ...prev,
+                            time: t || null
+                        }))
+                    },
+                    onClick: e => {
+                        try {
+                            e.currentTarget.showPicker && e.currentTarget.showPicker()
+                        } catch {}
+                    },
+                    className: `absolute inset-0 cursor-pointer opacity-0`
+                })]
+            }), E($, {
+                label: c.duration,
+                value: l.durationMin ? O(l.durationMin) : c.choose,
+                icon: E(ie, {
+                    className: `size-3.5`
+                }),
+                pressed: !!l.durationMin || d === `duration`,
+                onClick: () => P(`duration`)
+            })]
+        }), l.durationMin ? E(`div`, {
+            className: `mt-2 flex items-center justify-center rounded-lg bg-accent/15 px-3 py-2`,
+            children: E(`span`, {
+                className: `text-sm font-semibold text-accent`,
+                children: O(l.durationMin)
+            })
+        }) : null, d === `duration` ? E(`div`, {
+            className: `mt-3`,
+            children: [E(`button`, {
+                type: `button`,
+                onClick: () => k(`duration`),
+                className: `mb-3 h-11 w-full rounded-full bg-mist text-sm font-medium text-ink`,
+                children: c.choose
+            }), E(`div`, {
+                className: `flex flex-wrap gap-2`,
+                children: Ae.map(e => E(`button`, {
                     type: `button`,
-                    onClick: () => k(`duration`),
-                    className: `mb-3 h-11 w-full rounded-full bg-mist text-sm font-medium text-ink`,
-                    children: c.choose
-                }), E(`div`, {
-                    className: `flex flex-wrap gap-2`,
-                    children: Ae.map(e => E(`button`, {
-                        type: `button`,
-                        onClick: () => {
-                            u(t => ({
-                                ...t,
-                                durationMin: e
-                            })), f(null)
-                        },
-                        className: z(`h-11 rounded-full px-4 text-sm font-medium`, l.durationMin === e ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
-                        children: O(e)
-                    }, e))
-                }), l.durationMin ? E(`button`, {
+                    onClick: () => {
+                        u(t => ({
+                            ...t,
+                            durationMin: e
+                        })), f(null)
+                    },
+                    className: z(`h-11 rounded-full px-4 text-sm font-medium`, l.durationMin === e ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
+                    children: O(e)
+                }, e))
+            }), l.durationMin ? E(`button`, {
+                type: `button`,
+                onClick: () => {
+                    u(e => ({
+                        ...e,
+                        durationMin: null
+                    })), f(null)
+                },
+                className: `mt-3 h-11 text-sm font-medium text-muted`,
+                children: c.none
+            }) : null]
+        }) : null, E(`p`, {
+            className: `mt-5 text-xs font-medium text-muted`,
+            children: `Options`
+        }), D(`div`, {
+            className: `choice-grid mt-2`,
+            children: [E($, {
+                label: c.reminder,
+                value: l.reminder ? c.reminders : c.add,
+                icon: E(j, {
+                    className: `size-3.5`
+                }),
+                pressed: l.reminder,
+                onClick: () => void te()
+            }), E($, {
+                label: c.repeat,
+                value: l.repeat ? c[l.repeat] : c.none,
+                icon: E(ee, {
+                    className: `size-3.5`
+                }),
+                pressed: !!l.repeat,
+                onClick: () => P(`repeat`)
+            }), E($, {
+                label: c.important,
+                value: l.important ? c.important : c.none,
+                icon: E(ne, {
+                    className: z(`size-3.5`, l.important ? `fill-current` : ``)
+                }),
+                pressed: !!l.important,
+                onClick: () => u(e => ({
+                    ...e,
+                    important: !e.important
+                }))
+            }), E($, {
+                label: c.subject,
+                value: l.subject ? c[l.subject] : c.none,
+                icon: E(re, {
+                    className: `size-3.5`
+                }),
+                pressed: d === `subject` || !!l.subject,
+                onClick: () => P(`subject`)
+            })]
+        }), d === `repeat` ? D(`div`, {
+            className: `mt-3 grid grid-cols-2 gap-2`,
+            children: [
+                [`daily`, `weekly`, `monthly`].map(e => E(`button`, {
+                    type: `button`,
+                    onClick: () => {
+                        u(t => ({
+                            ...t,
+                            repeat: e
+                        })), f(null)
+                    },
+                    className: z(`h-11 rounded-full text-sm font-medium`, l.repeat === e ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
+                    children: c[e]
+                }, e)), E(`button`, {
                     type: `button`,
                     onClick: () => {
                         u(e => ({
                             ...e,
-                            durationMin: null
+                            repeat: null
                         })), f(null)
                     },
-                    className: `mt-3 h-11 text-sm font-medium text-muted`,
-                    children: c.none
-                }) : null]
-            }) : null, E(`p`, {
-                className: `mt-6 text-xs font-medium text-muted`,
-                children: `Options`
-            }), D(`div`, {
-                className: `choice-grid mt-2`,
-                children: [E($, {
-                    label: c.reminder,
-                    value: l.reminder ? c.reminders : c.add,
-                    icon: E(j, {
-                        className: `size-3.5`
-                    }),
-                    pressed: l.reminder,
-                    onClick: () => void te()
-                }), E($, {
-                    label: c.repeat,
-                    value: l.repeat ? c[l.repeat] : c.none,
-                    icon: E(ee, {
-                        className: `size-3.5`
-                    }),
-                    pressed: !!l.repeat,
-                    onClick: () => P(`repeat`)
-                }), E($, {
-                    label: c.important,
-                    value: l.important ? c.important : c.none,
-                    icon: E(ne, {
-                        className: z(`size-3.5`, l.important ? `fill-current` : ``)
-                    }),
-                    pressed: !!l.important,
-                    onClick: () => u(e => ({
-                        ...e,
-                        important: !e.important
-                    }))
-                }), E($, {
-                    label: c.subject,
-                    value: l.subject ? c[l.subject] : c.none,
-                    icon: E(re, {
-                        className: `size-3.5`
-                    }),
-                    pressed: d === `subject` || !!l.subject,
-                    onClick: () => P(`subject`)
-                })]
-            }), d === `repeat` ? D(`div`, {
-                className: `mt-3 grid grid-cols-2 gap-2`,
-                children: [
-                    [`daily`, `weekly`, `monthly`].map(e => E(`button`, {
-                        type: `button`,
-                        onClick: () => {
-                            u(t => ({
-                                ...t,
-                                repeat: e
-                            })), f(null)
-                        },
-                        className: z(`h-11 rounded-full text-sm font-medium`, l.repeat === e ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
-                        children: c[e]
-                    }, e)), E(`button`, {
-                        type: `button`,
-                        onClick: () => {
-                            u(e => ({
-                                ...e,
-                                repeat: null
-                            })), f(null)
-                        },
-                        className: `h-11 rounded-full bg-mist text-sm font-medium text-ink`,
-                        children: c.none
-                    })
-                ]
-            }) : null, d === `subject` ? D(`div`, {
-                className: `mt-3 grid grid-cols-2 gap-2`,
-                children: [
-                    [
-                        [`school`, `bg-[#187eee]`],
-                        [`vacation`, `bg-[#1f8a70]`],
-                        [`business`, `bg-[#e07a2f]`]
-                    ].map(([e, t]) => D(`button`, {
-                        type: `button`,
-                        onClick: () => {
-                            u(t => ({
-                                ...t,
-                                subject: e
-                            })), f(null)
-                        },
-                        className: z(`flex h-11 items-center justify-center gap-2 rounded-full text-sm font-medium`, l.subject === e ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
-                        children: [E(`span`, {
-                            className: z(`size-2 rounded-full`, l.subject === e ? `bg-white` : t)
-                        }), c[e]]
-                    }, e)), E(`button`, {
-                        type: `button`,
-                        onClick: () => {
-                            u(e => ({
-                                ...e,
-                                subject: null
-                            })), f(null)
-                        },
-                        className: `h-11 rounded-full bg-mist text-sm font-medium text-ink`,
-                        children: c.none
-                    })
-                ]
-            }) : null, E(`div`, {
-                className: `mt-6`,
-                children: [E(`p`, {
-                    className: `text-xs text-muted`,
-                    children: c.who
-                }), D(`div`, {
-                    className: `mt-2 grid grid-cols-2 gap-2`,
-                    children: [E(`button`, {
-                        type: `button`,
-                        "aria-pressed": l.scope === `personal`,
-                        onClick: () => u(e => ({
-                            ...e,
-                            scope: `personal`
-                        })),
-                        className: z(`h-11 rounded-full text-sm font-medium`, l.scope === `personal` ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
-                        children: c.personalLong
-                    }), E(`button`, {
-                        type: `button`,
-                        "aria-pressed": l.scope === `family`,
-                        onClick: () => u(e => ({
-                            ...e,
-                            scope: `family`
-                        })),
-                        className: z(`h-11 rounded-full text-sm font-medium`, l.scope === `family` ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
-                        children: c.family
-                    })]
-                }), E(`p`, {
-                    className: `mt-3 text-sm text-muted`,
-                    children: l.scope === `family` ? c.familyEveryone : T.length > 1 ? c.onlyNames(T) : T.length === 1 && w[0] !== r ? c.onlyName(T[0]) : c.onlyProfile
-                })]
-            }), D(`div`, {
-                className: `mt-4`,
-                children: [E(`p`, {
-                    className: `text-xs text-muted`,
-                    children: c.forWhom
-                }), E(`div`, {
-                    className: `mt-2 flex flex-wrap gap-2`,
-                    children: n.map(e => {
-                        let t = w.includes(e.id);
-                        return D(`button`, {
-                            type: `button`,
-                            "aria-pressed": t,
-                            onClick: () => u(t => {
-                                let n = Z(t),
-                                    r = n.includes(e.id) ? n.filter(t => t !== e.id) : [...n, e.id];
-                                return r.length ? {
-                                    ...t,
-                                    assigneeIds: r,
-                                    ownerId: r[0]
-                                } : t
-                            }),
-                            className: z(`flex h-11 items-center gap-2 rounded-full pr-3 pl-1 text-sm font-medium`, t ? `bg-ink text-accent-fg` : `bg-mist text-ink`),
-                            children: [E(W, {
-                                name: e.name,
-                                tone: e.tone,
-                                size: `sm`,
-                                className: `ring-2 ring-white`
-                            }), e.name]
-                        }, e.id)
-                    })
-                })]
-            }), _ ? E(`p`, {
-                className: `mt-4 text-sm text-ink`,
-                children: _
-            }) : null]
-        }), E(`div`, {
-            className: `border-t border-line px-5 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]`,
-            children: [C ? E(`button`, {
-                type: `button`,
-                onClick: ae,
-                disabled: !l.text.trim(),
-                className: z(`h-12 w-full rounded-full text-sm font-medium transition-opacity duration-150 ease-smooth`, l.text.trim() ? `bg-[#1f8a70] text-white hover:opacity-90 active:scale-[0.98]` : `bg-mist text-muted cursor-not-allowed`),
-                children: S ? c.save : c.add
-            }) : E(`p`, {
-                className: `text-sm text-muted text-center`,
-                children: c.notYours
-            }), S && C ? y ? D(`div`, {
-                className: `mt-3 grid grid-cols-2 gap-2`,
-                children: [E(`button`, {
-                    type: `button`,
-                    onClick: () => b(!1),
                     className: `h-11 rounded-full bg-mist text-sm font-medium text-ink`,
-                    children: c.cancel
-                }), E(`button`, {
+                    children: c.none
+                })
+            ]
+        }) : null, d === `subject` ? D(`div`, {
+            className: `mt-3 grid grid-cols-2 gap-2`,
+            children: [
+                [
+                    [`school`, `bg-[#187eee]`],
+                    [`vacation`, `bg-[#1f8a70]`],
+                    [`business`, `bg-[#e07a2f]`]
+                ].map(([e, t]) => D(`button`, {
                     type: `button`,
                     onClick: () => {
-                        l.id && o(l.id), t()
+                        u(t => ({
+                            ...t,
+                            subject: e
+                        })), f(null)
                     },
-                    className: `h-11 rounded-full bg-ink text-sm font-medium text-accent-fg`,
-                    children: c.delete
+                    className: z(`flex h-11 items-center justify-center gap-2 rounded-full text-sm font-medium`, l.subject === e ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
+                    children: [E(`span`, {
+                        className: z(`size-2 rounded-full`, l.subject === e ? `bg-white` : t)
+                    }), c[e]]
+                }, e)), E(`button`, {
+                    type: `button`,
+                    onClick: () => {
+                        u(e => ({
+                            ...e,
+                            subject: null
+                        })), f(null)
+                    },
+                    className: `h-11 rounded-full bg-mist text-sm font-medium text-ink`,
+                    children: c.none
+                })
+            ]
+        }) : null, E(`div`, {
+            className: `mt-5`,
+            children: [E(`p`, {
+                className: `text-xs text-muted`,
+                children: c.who
+            }), D(`div`, {
+                className: `mt-2 grid grid-cols-2 gap-2`,
+                children: [E(`button`, {
+                    type: `button`,
+                    "aria-pressed": l.scope === `personal`,
+                    onClick: () => u(e => ({
+                        ...e,
+                        scope: `personal`
+                    })),
+                    className: z(`h-11 rounded-full text-sm font-medium`, l.scope === `personal` ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
+                    children: c.personalLong
+                }), E(`button`, {
+                    type: `button`,
+                    "aria-pressed": l.scope === `family`,
+                    onClick: () => u(e => ({
+                        ...e,
+                        scope: `family`
+                    })),
+                    className: z(`h-11 rounded-full text-sm font-medium`, l.scope === `family` ? `bg-accent text-accent-fg` : `bg-mist text-ink`),
+                    children: c.family
                 })]
-            }) : E(`button`, {
+            }), E(`p`, {
+                className: `mt-3 text-sm text-muted`,
+                children: l.scope === `family` ? c.familyEveryone : T.length > 1 ? c.onlyNames(T) : T.length === 1 && w[0] !== r ? c.onlyName(T[0]) : c.onlyProfile
+            })]
+        }), D(`div`, {
+            className: `mt-4`,
+            children: [E(`p`, {
+                className: `text-xs text-muted`,
+                children: c.forWhom
+            }), E(`div`, {
+                className: `mt-2 flex flex-wrap gap-2`,
+                children: n.map(e => {
+                    let t = w.includes(e.id);
+                    return D(`button`, {
+                        type: `button`,
+                        "aria-pressed": t,
+                        onClick: () => u(t => {
+                            let n = Z(t),
+                                r = n.includes(e.id) ? n.filter(t => t !== e.id) : [...n, e.id];
+                            return r.length ? {
+                                ...t,
+                                assigneeIds: r,
+                                ownerId: r[0]
+                            } : t
+                        }),
+                        className: z(`flex h-11 items-center gap-2 rounded-full pr-3 pl-1 text-sm font-medium`, t ? `bg-ink text-accent-fg` : `bg-mist text-ink`),
+                        children: [E(W, {
+                            name: e.name,
+                            tone: e.tone,
+                            size: `sm`,
+                            className: `ring-2 ring-white`
+                        }), e.name]
+                    }, e.id)
+                })
+            })]
+        }), _ ? E(`p`, {
+            className: `mt-4 text-sm text-ink`,
+            children: _
+        }) : null, C ? E(`button`, {
+            type: `button`,
+            onClick: ae,
+            disabled: !l.text.trim(),
+            className: z(`mt-6 h-12 w-full rounded-full text-sm font-medium transition-opacity duration-150 ease-smooth`, l.text.trim() ? `bg-[#1f8a70] text-white hover:opacity-90 active:scale-[0.98]` : `bg-mist text-muted cursor-not-allowed`),
+            children: S ? c.save : c.add
+        }) : E(`p`, {
+            className: `mt-6 text-sm text-muted`,
+            children: c.notYours
+        }), S && C ? y ? D(`div`, {
+            className: `mt-3 grid grid-cols-2 gap-2`,
+            children: [E(`button`, {
                 type: `button`,
-                onClick: () => b(!0),
-                className: `mt-3 h-11 w-full text-sm font-medium text-muted`,
+                onClick: () => b(!1),
+                className: `h-11 rounded-full bg-mist text-sm font-medium text-ink`,
+                children: c.cancel
+            }), E(`button`, {
+                type: `button`,
+                onClick: () => {
+                    l.id && o(l.id), t()
+                },
+                className: `h-11 rounded-full bg-ink text-sm font-medium text-accent-fg`,
                 children: c.delete
-            }) : null]
-        }), p ? E(We, {
+            })]
+        }) : E(`button`, {
+            type: `button`,
+            onClick: () => b(!0),
+            className: `mt-3 h-11 w-full text-sm font-medium text-muted`,
+            children: c.delete
+        }) : null, p ? E(We, {
             title: p === `time` ? c.time : c.duration,
             hourLabel: c.hours,
             minuteLabel: c.minutesWord,
