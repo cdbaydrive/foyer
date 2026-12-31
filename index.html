@@ -1059,12 +1059,14 @@ function W({
     name: e,
     tone: t,
     size: n = `md`,
-    className: r
+    className: r,
+    style: s
 }) {
     let i = e.trim().slice(0, 1).toUpperCase() || `?`;
     return E(`span`, {
         "aria-hidden": `true`,
         className: z(`inline-flex shrink-0 items-center justify-center rounded-full font-medium text-accent-fg`, n === `sm` ? `size-6 text-xs` : `size-11 text-sm`, he[t], r),
+        style: s,
         children: i
     })
 }
@@ -2348,13 +2350,14 @@ function Ke({
                                 ownerId: r[0]
                             } : t
                         }),
-                        className: z(`flex items-center gap-1.5 rounded-full pr-3 pl-0.5 text-sm font-medium`, t ? `bg-ink text-accent-fg` : `bg-mist text-ink`),
-                        style: { height: "2.5rem" },
+                        className: z(`flex items-center gap-2 rounded-full text-sm font-medium`, t ? `bg-ink text-accent-fg` : `bg-mist text-ink`),
+                        style: { height: "2.75rem", paddingLeft: "0.25rem", paddingRight: "0.75rem" },
                         children: [E(W, {
                             name: e.name,
                             tone: e.tone,
                             size: `sm`,
-                            className: `ring-1 ring-white/80`
+                            className: ``,
+                            style: { width: "2.25rem", height: "2.25rem", fontSize: "0.95rem" }
                         }), e.name]
                     }, e.id)
                 })
